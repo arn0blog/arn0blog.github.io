@@ -1,0 +1,571 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="173 122 614 422" width="614" height="422" role="img" aria-label="Rhine Lab NO.001 translucent frosted acrylic hardware archive card">
+  <defs>
+    <!-- Studio Backdrop Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3EFE9"/>
+      <stop offset="50%" stop-color="#ECE6DE"/>
+      <stop offset="100%" stop-color="#E2DBD1"/>
+    </linearGradient>
+
+    <radialGradient id="studioGlow" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="52%" stop-color="#F4F0E9" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#D9D0C3" stop-opacity="0.22"/>
+    </radialGradient>
+
+    <!-- Ultra-Fine Architectural Paper/Studio Grain -->
+    <pattern id="fineGrain" width="8" height="8" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="8" y2="0" stroke="#B6AC9E" stroke-opacity="0.055" stroke-width="0.6"/>
+      <line x1="0" y1="4" x2="8" y2="4" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.5"/>
+    </pattern>
+
+    <!-- Frosted Translucent Acrylic Card Gradients -->
+    <linearGradient id="cardFace" x1="4%" y1="4%" x2="96%" y2="96%">
+      <stop offset="0%" stop-color="#F9F7F3" stop-opacity="0.84"/>
+      <stop offset="35%" stop-color="#F1EDE7" stop-opacity="0.78"/>
+      <stop offset="72%" stop-color="#E9E3DB" stop-opacity="0.76"/>
+      <stop offset="100%" stop-color="#E2DBD1" stop-opacity="0.82"/>
+    </linearGradient>
+
+    <linearGradient id="cardEdgeThickness" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8F5" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#DCD4C9" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#C6BCB0" stop-opacity="0.82"/>
+    </linearGradient>
+
+    <linearGradient id="cardBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="38%" stop-color="#F4F0EA" stop-opacity="0.72"/>
+      <stop offset="78%" stop-color="#D4CBC0" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#EAE5DE" stop-opacity="0.78"/>
+    </linearGradient>
+
+    <linearGradient id="glassSheen" x1="0%" y1="0%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="76%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Top-Left Badge Gradient -->
+    <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E6E2DC" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#DDD8D0" stop-opacity="0.82"/>
+    </linearGradient>
+
+    <!-- Screw Metallic Gradient -->
+    <radialGradient id="screwHead" cx="35%" cy="30%" r="66%">
+      <stop offset="0%" stop-color="#B5AEA5"/>
+      <stop offset="45%" stop-color="#7F786F"/>
+      <stop offset="85%" stop-color="#565049"/>
+      <stop offset="100%" stop-color="#3C3833"/>
+    </radialGradient>
+
+    <!-- Ceramic Pearl-Ivory Torus Gradients (Richer Cylindrical Roll-Off) -->
+    <linearGradient id="ceramicBody" x1="15%" y1="10%" x2="88%" y2="90%">
+      <stop offset="0%" stop-color="#F7F4EF"/>
+      <stop offset="26%" stop-color="#EFEAE2"/>
+      <stop offset="56%" stop-color="#E1D8CE"/>
+      <stop offset="84%" stop-color="#CCC0B2"/>
+      <stop offset="100%" stop-color="#BDB0A1"/>
+    </linearGradient>
+
+    <linearGradient id="ceramicHighlight" x1="12%" y1="10%" x2="72%" y2="74%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94"/>
+      <stop offset="36%" stop-color="#FFFDF9" stop-opacity="0.62"/>
+      <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="ceramicBounce" x1="25%" y1="25%" x2="92%" y2="92%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="80%" stop-color="#FFF7EE" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+    </linearGradient>
+
+    <!-- Outer Wall Curvature (Includes gentle upper-left ambient wrap so edge never washes out) -->
+    <linearGradient id="outerRimShade" x1="16%" y1="14%" x2="86%" y2="86%">
+      <stop offset="0%" stop-color="#D5CCC0" stop-opacity="0.52"/>
+      <stop offset="26%" stop-color="#DDD4C8" stop-opacity="0.22"/>
+      <stop offset="66%" stop-color="#A69788" stop-opacity="0.56"/>
+      <stop offset="100%" stop-color="#857667" stop-opacity="0.78"/>
+    </linearGradient>
+
+    <!-- Inverted Lighting for Inner Hole Wall of Torus -->
+    <linearGradient id="innerWallShade" x1="14%" y1="12%" x2="86%" y2="86%">
+      <stop offset="0%" stop-color="#8B7C6D" stop-opacity="0.72"/>
+      <stop offset="38%" stop-color="#B1A394" stop-opacity="0.38"/>
+      <stop offset="72%" stop-color="#F6F2EC" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.86"/>
+    </linearGradient>
+
+    <!-- Recessed Concentric Channel Gradient -->
+    <linearGradient id="grooveDark" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#B5A89A" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#A39586" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#8B7D6E" stop-opacity="0.74"/>
+    </linearGradient>
+
+    <!-- Brushed Copper / Rose-Bronze Metallic Gradients -->
+    <linearGradient id="copperMain" x1="14%" y1="12%" x2="86%" y2="88%">
+      <stop offset="0%" stop-color="#F2C6A0"/>
+      <stop offset="20%" stop-color="#DA9A6A"/>
+      <stop offset="48%" stop-color="#C07D4C"/>
+      <stop offset="76%" stop-color="#9A5B31"/>
+      <stop offset="100%" stop-color="#794421"/>
+    </linearGradient>
+
+    <linearGradient id="copperRimOuter" x1="10%" y1="10%" x2="88%" y2="88%">
+      <stop offset="0%" stop-color="#FFE5CC" stop-opacity="0.88"/>
+      <stop offset="32%" stop-color="#D69767" stop-opacity="0.80"/>
+      <stop offset="70%" stop-color="#94562D" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#693919" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <linearGradient id="copperInnerWall" x1="12%" y1="12%" x2="88%" y2="88%">
+      <stop offset="0%" stop-color="#67391B" stop-opacity="0.86"/>
+      <stop offset="38%" stop-color="#A26337" stop-opacity="0.66"/>
+      <stop offset="72%" stop-color="#E5AF83" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#FCE0C6" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <linearGradient id="copperHighlight" x1="10%" y1="8%" x2="72%" y2="70%">
+      <stop offset="0%" stop-color="#FFF3E6" stop-opacity="0.96"/>
+      <stop offset="32%" stop-color="#F7CCA7" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#E2A170" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E2A170" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Warm Copper Color Bleed Reflected onto Adjacent White Ceramic -->
+    <radialGradient id="copperBounceGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="56%" stop-color="#C98350" stop-opacity="0.34"/>
+      <stop offset="74%" stop-color="#D79767" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#D79767" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle Embedded Bronze Rim for Large Torus -->
+    <linearGradient id="copperArcLarge" x1="12%" y1="82%" x2="90%" y2="18%">
+      <stop offset="0%" stop-color="#9A6642" stop-opacity="0.0"/>
+      <stop offset="10%" stop-color="#9F6842" stop-opacity="0.78"/>
+      <stop offset="34%" stop-color="#C4895D" stop-opacity="0.95"/>
+      <stop offset="58%" stop-color="#DBA175" stop-opacity="0.95"/>
+      <stop offset="84%" stop-color="#B0744A" stop-opacity="0.90"/>
+      <stop offset="96%" stop-color="#8F5935" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#8A5532" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <linearGradient id="copperInnerLarge" x1="10%" y1="85%" x2="75%" y2="10%">
+      <stop offset="0%" stop-color="#B87D52" stop-opacity="0.0"/>
+      <stop offset="18%" stop-color="#BE8155" stop-opacity="0.82"/>
+      <stop offset="55%" stop-color="#D89B6E" stop-opacity="0.92"/>
+      <stop offset="86%" stop-color="#B87D52" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#A66D44" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <!-- Connecting Tubes Shading -->
+    <linearGradient id="tubeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F4EF"/>
+      <stop offset="48%" stop-color="#E8E1D7"/>
+      <stop offset="100%" stop-color="#CCC1B3"/>
+    </linearGradient>
+
+    <!-- Filters for Soft Studio Shadows & Specular Smoothing -->
+    <filter id="cardDropShadow" x="-18%" y="-18%" width="144%" height="148%">
+      <feDropShadow dx="8" dy="20" stdDeviation="20" flood-color="#9D9081" flood-opacity="0.24"/>
+      <feDropShadow dx="2" dy="6" stdDeviation="6" flood-color="#8E8172" flood-opacity="0.14"/>
+    </filter>
+
+    <filter id="torusShadow" x="-30%" y="-30%" width="175%" height="175%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="11" result="blur1"/>
+      <feOffset dx="13" dy="18" result="off1"/>
+      <feFlood flood-color="#8B7C6C" flood-opacity="0.32" result="col1"/>
+      <feComposite in="col1" in2="off1" operator="in" result="sh1"/>
+
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.8" result="blur2"/>
+      <feOffset dx="4" dy="6" result="off2"/>
+      <feFlood flood-color="#746556" flood-opacity="0.22" result="col2"/>
+      <feComposite in="col2" in2="off2" operator="in" result="sh2"/>
+
+      <feMerge>
+        <feMergeNode in="sh1"/>
+        <feMergeNode in="sh2"/>
+      </feMerge>
+    </filter>
+
+    <filter id="tubeShadow" x="-25%" y="-25%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/>
+      <feOffset dx="8" dy="11" result="o"/>
+      <feFlood flood-color="#8B7D6E" flood-opacity="0.28" result="c"/>
+      <feComposite in="c" in2="o" operator="in"/>
+    </filter>
+
+    <filter id="softBlur15" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+
+    <filter id="softBlur2" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.3"/>
+    </filter>
+
+    <filter id="softBlur4" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.4"/>
+    </filter>
+
+    <filter id="softBlur6" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="6.5"/>
+    </filter>
+
+    <!-- Masks for Annulus Clipping -->
+    <mask id="largeTorusMask">
+      <circle cx="262" cy="248" r="114" fill="#FFFFFF"/>
+      <circle cx="262" cy="248" r="61" fill="#000000"/>
+    </mask>
+
+    <mask id="smallOuterMask">
+      <circle cx="440" cy="152" r="69" fill="#FFFFFF"/>
+      <circle cx="440" cy="152" r="42" fill="#000000"/>
+    </mask>
+
+    <mask id="smallCopperMask">
+      <circle cx="440" cy="152" r="44" fill="#FFFFFF"/>
+      <circle cx="440" cy="152" r="24" fill="#000000"/>
+    </mask>
+
+    <!-- Inner Hole ClipPaths -->
+    <clipPath id="largeHoleClip">
+      <circle cx="262" cy="248" r="61"/>
+    </clipPath>
+
+    <clipPath id="smallHoleClip">
+      <circle cx="440" cy="152" r="24"/>
+    </clipPath>
+
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="640" height="440" rx="8"/>
+    </clipPath>
+  </defs>
+
+  <!-- ==================== 1. STUDIO BACKDROP ==================== -->
+  <rect width="960" height="640" fill="url(#bgGrad)"/>
+  <rect width="960" height="640" fill="url(#studioGlow)"/>
+  <rect width="960" height="640" fill="url(#fineGrain)"/>
+
+  <!-- ==================== 2. TILTED HARDWARE CARD ASSEMBLY ==================== -->
+  <g transform="translate(160, 113)">
+
+    <!-- ========== 2A. MAIN FROSTED ACRYLIC CARD BODY ========== -->
+    <g filter="url(#cardDropShadow)">
+      <!-- Extruded 3D acrylic thickness rim (subtle translucent left & bottom depth) -->
+      <rect x="-5" y="4" width="643" height="441" rx="8.5" fill="url(#cardEdgeThickness)" stroke="#C9C0B4" stroke-opacity="0.42" stroke-width="0.9"/>
+      <!-- Soft inner glass refraction edge -->
+      <rect x="-3.2" y="2.4" width="641" height="439" rx="8" fill="none" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="1"/>
+      <!-- Main frosted front plate -->
+      <rect x="0" y="0" width="640" height="440" rx="8" fill="url(#cardFace)" stroke="url(#cardBorderGrad)" stroke-width="1.4"/>
+    </g>
+
+    <!-- Glass Sheen & Subtle Internal Light Reflections -->
+    <g clip-path="url(#cardClip)">
+      <polygon points="0,0 415,0 235,440 0,440" fill="url(#glassSheen)"/>
+      <polygon points="468,0 568,0 388,440 318,440" fill="#FFFFFF" fill-opacity="0.14"/>
+      <!-- Crisp inner top/left specular rim -->
+      <path d="M 8 1.4 L 632 1.4" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.92"/>
+      <path d="M 1.4 8 L 1.4 432" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.85"/>
+      <!-- Subtle bottom/right acrylic inner shadow -->
+      <path d="M 8 438.6 L 632 438.6" stroke="#C0B6A9" stroke-width="1.3" stroke-opacity="0.48"/>
+      <path d="M 638.6 8 L 638.6 432" stroke="#C5BBB0" stroke-width="1.3" stroke-opacity="0.44"/>
+    </g>
+
+    <!-- ========== 2C. MOLDED INNER TECHNICAL FRAME & MICRO-DETAILS ========== -->
+    <!-- Outer faint double bevel ring -->
+    <rect x="10" y="10" width="620" height="420" rx="5" fill="none" stroke="#D1C8BC" stroke-opacity="0.40" stroke-width="0.85"/>
+    <rect x="11" y="11" width="618" height="418" rx="4.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="0.85"/>
+
+    <!-- Primary recessed molded inner channel -->
+    <rect x="34" y="32" width="572" height="376" rx="3" fill="none" stroke="#C7BDB0" stroke-opacity="0.55" stroke-width="1.05"/>
+    <rect x="35.2" y="33.2" width="569.6" height="373.6" rx="2.6" fill="none" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="1.05"/>
+
+    <!-- Secondary ultra-fine inner drafting border -->
+    <rect x="44" y="42" width="552" height="356" rx="2" fill="none" stroke="#D3CABE" stroke-opacity="0.36" stroke-width="0.75"/>
+
+    <!-- Subtle layered translucent acrylic rib lines on left & bottom-right -->
+    <g stroke="#C6BDB0" stroke-opacity="0.56" stroke-width="0.85" fill="none">
+      <!-- Top center micro-notch -->
+      <path d="M 294 32 L 294 26 L 346 26 L 346 32"/>
+      <!-- Bottom registration ticks -->
+      <line x1="118" y1="408" x2="118" y2="416"/>
+      <line x1="126" y1="408" x2="126" y2="414"/>
+      <line x1="134" y1="408" x2="134" y2="414"/>
+      <line x1="316" y1="408" x2="316" y2="416"/>
+      <line x1="324" y1="408" x2="324" y2="416"/>
+      <!-- Left vertical architectural hairline accents -->
+      <line x1="21" y1="52" x2="21" y2="388" stroke-opacity="0.24"/>
+      <line x1="56" y1="145" x2="56" y2="325" stroke-opacity="0.34"/>
+      <line x1="52" y1="190" x2="60" y2="190" stroke-opacity="0.42"/>
+      <line x1="52" y1="280" x2="60" y2="280" stroke-opacity="0.42"/>
+      <!-- Right edge subtle alignment bracket -->
+      <path d="M 596 184 L 604 184 L 604 256 L 596 256" stroke-opacity="0.42"/>
+    </g>
+
+    <!-- ========== 2D. FOUR CORNER PRECISION FASTENERS (SCREWS) ========== -->
+    <g id="cornerScrews">
+      <!-- Top-Left Screw -->
+      <g transform="translate(21, 21)">
+        <circle r="8.2" fill="#E3DDD5" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="0.95"/>
+        <circle r="6.8" fill="none" stroke="#BEB4A7" stroke-opacity="0.65" stroke-width="0.85"/>
+        <circle r="4.5" fill="url(#screwHead)"/>
+        <line x1="-2.1" y1="-1.1" x2="2.1" y2="1.1" stroke="#36322E" stroke-width="0.95" stroke-linecap="round"/>
+        <circle cx="-1.4" cy="-1.4" r="0.95" fill="#FFFFFF" fill-opacity="0.52"/>
+      </g>
+      <!-- Top-Right Screw -->
+      <g transform="translate(619, 21)">
+        <circle r="8.2" fill="#E1DBD2" stroke="#FFFFFF" stroke-opacity="0.80" stroke-width="0.95"/>
+        <circle r="6.8" fill="none" stroke="#B7ADA0" stroke-opacity="0.68" stroke-width="0.85"/>
+        <circle r="4.7" fill="url(#screwHead)"/>
+        <line x1="-2.1" y1="1.1" x2="2.1" y2="-1.1" stroke="#332F2B" stroke-width="0.95" stroke-linecap="round"/>
+        <circle cx="-1.4" cy="-1.4" r="0.95" fill="#FFFFFF" fill-opacity="0.50"/>
+      </g>
+      <!-- Bottom-Left Screw -->
+      <g transform="translate(21, 419)">
+        <circle r="8.2" fill="#E1DBD2" stroke="#FFFFFF" stroke-opacity="0.80" stroke-width="0.95"/>
+        <circle r="6.8" fill="none" stroke="#B7ADA0" stroke-opacity="0.65" stroke-width="0.85"/>
+        <circle r="4.5" fill="url(#screwHead)"/>
+        <line x1="-1.7" y1="-1.7" x2="1.7" y2="1.7" stroke="#34302C" stroke-width="0.95" stroke-linecap="round"/>
+        <circle cx="-1.3" cy="-1.3" r="0.9" fill="#FFFFFF" fill-opacity="0.48"/>
+      </g>
+      <!-- Bottom-Right Screw -->
+      <g transform="translate(619, 419)">
+        <circle r="8.2" fill="#DDD7CE" stroke="#FFFFFF" stroke-opacity="0.76" stroke-width="0.95"/>
+        <circle r="6.8" fill="none" stroke="#B1A79A" stroke-opacity="0.68" stroke-width="0.85"/>
+        <circle r="4.5" fill="url(#screwHead)"/>
+        <line x1="-2.1" y1="0" x2="2.1" y2="0" stroke="#332F2B" stroke-width="0.95" stroke-linecap="round"/>
+        <circle cx="-1.3" cy="-1.3" r="0.9" fill="#FFFFFF" fill-opacity="0.46"/>
+      </g>
+    </g>
+
+    <!-- ========== 2E. TOP-LEFT PRINTED TECHNICAL INFO BADGE ========== -->
+    <g transform="translate(60, 48)">
+      <!-- Subtle frosted matte-grey label plate -->
+      <rect x="0" y="0" width="154" height="72" rx="2" fill="url(#badgeGrad)" stroke="#CFC8BE" stroke-width="0.75"/>
+      <line x1="1" y1="1" x2="153" y2="1" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="0.75"/>
+
+      <!-- Header row -->
+      <text x="9" y="18" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.75" fill="#46423D">ARN0, LLC.</text>
+      <!-- Top-right INFO micro tag -->
+      <rect x="116" y="7" width="29" height="3.8" rx="0.8" fill="#494540"/>
+      <text x="130.5" y="20" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="7.8" font-weight="600" letter-spacing="0.9" fill="#615C56">INFO</text>
+
+      <!-- Divider line -->
+      <line x1="8" y1="26" x2="146" y2="26" stroke="#C8C1B7" stroke-width="0.75"/>
+
+      <!-- Main identifier NO.001 -->
+      <text x="9" y="57" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="500" letter-spacing="1.2" fill="#373430">NO.001</text>
+
+      <!-- Stylized Wide Rhine Lab Infinity Symbol -->
+      <path d="M 113.5 49.5 C 113.5 44.2, 120.8 44.2, 126.5 49.5 C 132.2 54.8, 139.5 54.8, 139.5 49.5 C 139.5 44.2, 132.2 44.2, 126.5 49.5 C 120.8 54.8, 113.5 54.8, 113.5 49.5 Z"
+            fill="none" stroke="#4D4943" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- ========== 2F. BOTTOM-RIGHT DIAGONAL VENTILATION SLOTS ========== -->
+    <g transform="translate(454, 356)" stroke-linecap="round">
+      <g transform="translate(0, 0)">
+        <line x1="0" y1="22" x2="7.5" y2="0" stroke="#C5BCB0" stroke-width="3.2"/>
+        <line x1="1.1" y1="22.8" x2="8.6" y2="0.8" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="1.3"/>
+      </g>
+      <g transform="translate(10, 0)">
+        <line x1="0" y1="22" x2="7.5" y2="0" stroke="#C5BCB0" stroke-width="3.2"/>
+        <line x1="1.1" y1="22.8" x2="8.6" y2="0.8" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="1.3"/>
+      </g>
+      <g transform="translate(20, 0)">
+        <line x1="0" y1="22" x2="7.5" y2="0" stroke="#C5BCB0" stroke-width="3.2"/>
+        <line x1="1.1" y1="22.8" x2="8.6" y2="0.8" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="1.3"/>
+      </g>
+      <g transform="translate(30, 0)">
+        <line x1="0" y1="22" x2="7.5" y2="0" stroke="#C5BCB0" stroke-width="3.2"/>
+        <line x1="1.1" y1="22.8" x2="8.6" y2="0.8" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="1.3"/>
+      </g>
+      <g transform="translate(40, 0)">
+        <line x1="0" y1="22" x2="7.5" y2="0" stroke="#C5BCB0" stroke-width="3.2"/>
+        <line x1="1.1" y1="22.8" x2="8.6" y2="0.8" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="1.3"/>
+      </g>
+      <g transform="translate(50, 0)">
+        <line x1="0" y1="22" x2="7.5" y2="0" stroke="#C5BCB0" stroke-width="3.2"/>
+        <line x1="1.1" y1="22.8" x2="8.6" y2="0.8" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="1.3"/>
+      </g>
+      <g transform="translate(60, 0)">
+        <line x1="0" y1="22" x2="7.5" y2="0" stroke="#C5BCB0" stroke-width="3.2"/>
+        <line x1="1.1" y1="22.8" x2="8.6" y2="0.8" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="1.3"/>
+      </g>
+      <g transform="translate(70, 0)">
+        <line x1="0" y1="22" x2="7.5" y2="0" stroke="#C5BCB0" stroke-width="3.2"/>
+        <line x1="1.1" y1="22.8" x2="8.6" y2="0.8" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="1.3"/>
+      </g>
+      <g transform="translate(80, 0)">
+        <line x1="0" y1="22" x2="7.5" y2="0" stroke="#C5BCB0" stroke-width="3.2"/>
+        <line x1="1.1" y1="22.8" x2="8.6" y2="0.8" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="1.3"/>
+      </g>
+      <g transform="translate(90, 0)">
+        <line x1="0" y1="22" x2="7.5" y2="0" stroke="#C5BCB0" stroke-width="3.2"/>
+        <line x1="1.1" y1="22.8" x2="8.6" y2="0.8" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="1.3"/>
+      </g>
+    </g>
+
+    <!-- ==================== 3. SCULPTURAL 3D RHINE LAB EMBLEM ==================== -->
+
+    <!-- ========== 3A. CURVED CONNECTING TUBES (SWOOPING CONDUITS) ========== -->
+    <g id="connectingTubes">
+      <!-- Soft shadows cast onto the card -->
+      <g filter="url(#tubeShadow)">
+        <path d="M 272 354 C 362 348, 444 294, 444 208" fill="none" stroke="#8C7E70" stroke-width="14.5" stroke-linecap="round"/>
+        <path d="M 290 334 C 356 326, 424 278, 426 206" fill="none" stroke="#8C7E70" stroke-width="12" stroke-linecap="round"/>
+      </g>
+
+      <!-- Outer connecting conduit -->
+      <path d="M 272 354 C 362 348, 444 294, 444 208" fill="none" stroke="#BEB2A4" stroke-width="15" stroke-linecap="round"/>
+      <path d="M 272 354 C 362 348, 444 294, 444 208" fill="none" stroke="url(#tubeGrad)" stroke-width="12.6" stroke-linecap="round"/>
+      <!-- Upper-left glossy tubular ridge highlight -->
+      <path d="M 276 351.2 C 360 344.8, 440.5 292, 441.5 210" fill="none" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="4.4" stroke-linecap="round" filter="url(#softBlur2)"/>
+      <path d="M 282 350.2 C 359 343.8, 439 291, 440.5 212" fill="none" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="1.6" stroke-linecap="round"/>
+
+      <!-- Inner connecting conduit -->
+      <path d="M 290 334 C 356 326, 424 278, 426 206" fill="none" stroke="#C2B6A8" stroke-width="12.5" stroke-linecap="round"/>
+      <path d="M 290 334 C 356 326, 424 278, 426 206" fill="none" stroke="url(#tubeGrad)" stroke-width="10.2" stroke-linecap="round"/>
+      <!-- Tubular ridge highlight -->
+      <path d="M 292 331.6 C 354 323.5, 421.5 276, 423.8 208" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="3.4" stroke-linecap="round" filter="url(#softBlur2)"/>
+      <path d="M 294 330.8 C 353 322.5, 420.5 275, 423 210" fill="none" stroke="#FFFFFF" stroke-opacity="0.90" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
+
+    <!-- ========== 3B. LARGE LEFT 3D CERAMIC + BRONZE TORUS ========== -->
+    <g id="largeTorus">
+      <!-- Ambient cast shadow on card surface -->
+      <g filter="url(#torusShadow)">
+        <circle cx="262" cy="248" r="87.5" fill="none" stroke="#8A7C6D" stroke-width="53"/>
+      </g>
+
+      <!-- Subtle cast shadow inside the hollow center onto the card surface -->
+      <g clip-path="url(#largeHoleClip)">
+        <circle cx="272" cy="260" r="62" fill="none" stroke="#8C7E70" stroke-opacity="0.30" stroke-width="18" filter="url(#softBlur6)"/>
+      </g>
+
+      <!-- Clipped 3D Torus Volume & Lighting Stack -->
+      <g mask="url(#largeTorusMask)">
+        <!-- 1. Base directional ivory ceramic volume -->
+        <circle cx="262" cy="248" r="88" fill="none" stroke="url(#ceramicBody)" stroke-width="54"/>
+
+        <!-- 2. Outer curving wall shadow (dark bottom-right, gentle ambient wrap top-left) -->
+        <circle cx="262" cy="248" r="113.5" fill="none" stroke="url(#outerRimShade)" stroke-width="16" filter="url(#softBlur4)"/>
+
+        <!-- 3. Inner hole curving wall shading (inverted: dark top-left, lit bottom-right!) -->
+        <circle cx="262" cy="248" r="61" fill="none" stroke="url(#innerWallShade)" stroke-width="15" filter="url(#softBlur4)"/>
+
+        <!-- 4. Primary sunlit specular ridge (upper-left arc of the dome) -->
+        <circle cx="260" cy="246" r="88" fill="none" stroke="url(#ceramicHighlight)" stroke-width="24" filter="url(#softBlur6)"/>
+        <circle cx="259" cy="245" r="86" fill="none" stroke="url(#ceramicHighlight)" stroke-width="9" filter="url(#softBlur2)"/>
+
+        <!-- 5. Soft studio bounce light along lower-right bevel -->
+        <circle cx="264" cy="250" r="82" fill="none" stroke="url(#ceramicBounce)" stroke-width="16" filter="url(#softBlur4)"/>
+
+        <!-- 6. Precision concentric molded channel / step groove (outer track vs inner track) -->
+        <circle cx="262" cy="248" r="96.5" fill="none" stroke="url(#grooveDark)" stroke-width="3.2" filter="url(#softBlur2)"/>
+        <circle cx="262" cy="248" r="95.2" fill="none" stroke="#9B8D7E" stroke-opacity="0.45" stroke-width="1.05"/>
+        <circle cx="263" cy="249" r="98" fill="none" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="1.5" filter="url(#softBlur2)"/>
+
+        <!-- 7. Inner secondary chamfer lip around hole -->
+        <circle cx="262" cy="248" r="71.5" fill="none" stroke="#B6A899" stroke-opacity="0.38" stroke-width="1.8"/>
+        <circle cx="262.8" cy="248.8" r="72.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.70" stroke-width="1.3"/>
+
+        <!-- 8. Subtle radial precision mechanical seam joints -->
+        <g stroke-linecap="butt">
+          <!-- Left seam (~180 deg) -->
+          <line x1="148" y1="248" x2="201" y2="248" stroke="#A69788" stroke-opacity="0.42" stroke-width="1.2"/>
+          <line x1="148" y1="249.4" x2="201" y2="249.4" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1"/>
+          <!-- Lower-left seam (~132 deg) -->
+          <line x1="186" y1="332" x2="221" y2="293" stroke="#9B8B7C" stroke-opacity="0.40" stroke-width="1.2"/>
+          <line x1="187.5" y1="333" x2="222.5" y2="294" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="1"/>
+          <!-- Right seam (~0 deg) -->
+          <line x1="323" y1="248" x2="376" y2="248" stroke="#9D8E7E" stroke-opacity="0.42" stroke-width="1.2"/>
+          <line x1="323" y1="249.3" x2="376" y2="249.3" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="1"/>
+        </g>
+
+        <!-- 9. Soft Embedded Bronze Outer Rim Cradle (blended smoothly into the outer bevel) -->
+        <path d="M 185 329 A 112 112 0 0 0 373.5 239"
+              fill="none" stroke="url(#copperArcLarge)" stroke-width="7.2" stroke-linecap="round" filter="url(#softBlur15)"/>
+        <path d="M 192 332 A 110.2 110.2 0 0 0 371.5 243"
+              fill="none" stroke="#F6D5B7" stroke-opacity="0.55" stroke-width="1.3" stroke-linecap="round"/>
+
+        <!-- 10. Soft Embedded Bronze Inner Rim Accent (upper-left inner bevel) -->
+        <path d="M 199.5 262 A 63.2 63.2 0 0 1 253 185.5"
+              fill="none" stroke="url(#copperInnerLarge)" stroke-width="5.2" stroke-linecap="round" filter="url(#softBlur15)"/>
+        <path d="M 201.5 258 A 64.6 64.6 0 0 1 251 187.5"
+              fill="none" stroke="#FFE5CD" stroke-opacity="0.52" stroke-width="1.1" stroke-linecap="round"/>
+      </g>
+
+      <!-- Subtle physical edge definition rings -->
+      <circle cx="262" cy="248" r="114" fill="none" stroke="#CFC6BA" stroke-opacity="0.34" stroke-width="0.9"/>
+      <circle cx="262" cy="248" r="61" fill="none" stroke="#B7A99A" stroke-opacity="0.42" stroke-width="0.9"/>
+    </g>
+
+    <!-- ========== 3C. SMALL UPPER-RIGHT 3D CERAMIC + COPPER TORUS ========== -->
+    <g id="smallTorus">
+      <!-- Cast shadow onto card surface -->
+      <g filter="url(#torusShadow)">
+        <circle cx="440" cy="152" r="46.5" fill="none" stroke="#8B7C6D" stroke-width="45"/>
+      </g>
+
+      <!-- Inner hole cast shadow onto card -->
+      <g clip-path="url(#smallHoleClip)">
+        <circle cx="446" cy="159" r="24" fill="none" stroke="#7E6B5A" stroke-opacity="0.42" stroke-width="12" filter="url(#softBlur4)"/>
+      </g>
+
+      <!-- OUTER IVORY CERAMIC RING (r=42..69) -->
+      <g mask="url(#smallOuterMask)">
+        <!-- Base ceramic volume -->
+        <circle cx="440" cy="152" r="55.5" fill="none" stroke="url(#ceramicBody)" stroke-width="28"/>
+
+        <!-- Subtle warm copper bounce glow reflected onto adjacent white ceramic collar -->
+        <circle cx="440" cy="152" r="68" fill="url(#copperBounceGlow)"/>
+
+        <!-- Outer wall 3D curvature shade (keeps clear contour all 360 deg!) -->
+        <circle cx="440" cy="152" r="68.8" fill="none" stroke="url(#outerRimShade)" stroke-width="11.5" filter="url(#softBlur4)"/>
+
+        <!-- Inner contact wall shading against copper core -->
+        <circle cx="440" cy="152" r="42" fill="none" stroke="url(#innerWallShade)" stroke-width="9" filter="url(#softBlur2)"/>
+
+        <!-- Bright glossy upper-left specular dome highlight -->
+        <circle cx="438.5" cy="150.5" r="55.5" fill="none" stroke="url(#ceramicHighlight)" stroke-width="13.5" filter="url(#softBlur4)"/>
+        <circle cx="438" cy="150" r="54.5" fill="none" stroke="url(#ceramicHighlight)" stroke-width="5.5" filter="url(#softBlur2)"/>
+
+        <!-- Soft bounce light on lower-right -->
+        <circle cx="441.5" cy="153.5" r="53" fill="none" stroke="url(#ceramicBounce)" stroke-width="10" filter="url(#softBlur4)"/>
+      </g>
+
+      <!-- Ambient occlusion crevice separating white outer ring and copper inner ring -->
+      <circle cx="440" cy="152" r="43" fill="none" stroke="#7A593E" stroke-opacity="0.50" stroke-width="3.2" filter="url(#softBlur2)"/>
+
+      <!-- INNER BRUSHED COPPER / BRONZE METALLIC TORUS (r=24..43.5) -->
+      <g mask="url(#smallCopperMask)">
+        <!-- Rich metallic bronze base -->
+        <circle cx="440" cy="152" r="34" fill="none" stroke="url(#copperMain)" stroke-width="21"/>
+
+        <!-- Outer copper wall depth -->
+        <circle cx="440" cy="152" r="43.5" fill="none" stroke="url(#copperRimOuter)" stroke-width="7.5" filter="url(#softBlur2)"/>
+
+        <!-- Inverted inner copper hole wall shading (dark top-left, bright bottom-right!) -->
+        <circle cx="440" cy="152" r="24" fill="none" stroke="url(#copperInnerWall)" stroke-width="8" filter="url(#softBlur2)"/>
+
+        <!-- Luminous rose-gold specular crest on upper-left -->
+        <circle cx="439" cy="151" r="34.5" fill="none" stroke="url(#copperHighlight)" stroke-width="9.5" filter="url(#softBlur2)"/>
+        <!-- Crisp metallic highlight arc (upper-left) -->
+        <path d="M 411 163 A 34 34 0 0 1 452 120" fill="none" stroke="#FFF4E8" stroke-opacity="0.88" stroke-width="2.4" stroke-linecap="round" filter="url(#softBlur2)"/>
+        <!-- Secondary metallic warm bounce arc (lower-right inner bevel) -->
+        <path d="M 465 144 A 29 29 0 0 1 432 180" fill="none" stroke="#F8D2AE" stroke-opacity="0.64" stroke-width="2.8" stroke-linecap="round" filter="url(#softBlur2)"/>
+      </g>
+
+      <!-- Subtle physical edge definition -->
+      <circle cx="440" cy="152" r="69" fill="none" stroke="#CFC6B9" stroke-opacity="0.36" stroke-width="0.9"/>
+      <circle cx="440" cy="152" r="24" fill="none" stroke="#7E5233" stroke-opacity="0.44" stroke-width="0.8"/>
+    </g>
+
+  </g>
+</svg>

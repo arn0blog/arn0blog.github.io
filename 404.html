@@ -3,57 +3,73 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>404 – Arn0</title>
+  <title>404 · Arn0</title>
+  <meta name="description" content="档案不存在或已被移出当前索引。">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#11181b">
-  <link rel="icon" href="/favicon.ico">
+  <link rel="canonical" href="https://arn0.org/404.html">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <script>
-    (function () {
-      var d = document.documentElement, e = {};
-      try { e = JSON.parse(localStorage.getItem("rl-prefs") || "{}") || {}; } catch (_) { e = {}; }
-      d.setAttribute("data-theme", e.theme === "light" ? "light" : "dark");
-      var reduce = "motion" in e ? e.motion === "reduce" : !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-      d.setAttribute("data-motion", reduce ? "reduce" : "full");
-      d.setAttribute("data-grain", e.grain === false ? "off" : "on");
-    })();
+  (function () {
+    var d = document.documentElement;
+    var s = {};
+    try { s = JSON.parse(localStorage.getItem('rl-prefs') || '{}') || {}; } catch (e) { s = {}; }
+    d.setAttribute('data-theme', s.theme === 'light' ? 'light' : 'dark');
+    var reduce = s.motion === 'reduce';
+    try { reduce = reduce || (s.motion == null && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+    d.setAttribute('data-motion', reduce ? 'reduce' : 'full');
+    d.setAttribute('data-grain', s.grain === false ? 'off' : 'on');
+  })();
   </script>
   <link rel="stylesheet" href="/assets/style.css">
 </head>
-<body>
+<body class="is-subpage kind-404">
   <div class="ambient" aria-hidden="true">
     <div class="ambient-glow"></div>
     <div class="ambient-vignette"></div>
     <div class="grain"></div>
   </div>
 
-  <header class="site-head">
+  <header class="site-head wrap" id="site-head">
     <a class="brand" href="/" aria-label="Arn0 首页">
       <span class="brand-l1">ARN0</span>
       <span class="brand-l2">SYNTHESIZE INFORMATION</span>
-      <span class="brand-l3"><span>ANALYSIS</span><b>OS</b></span>
+      <span class="brand-l3"><span>ANALYSIS</span><span>OS</span></span>
     </a>
-    <nav class="system-nav" aria-label="站点导航">
-      <a class="sys-link" href="/" aria-label="返回首页"><span>HOME</span><span aria-hidden="true">↗</span></a>
-      <a class="sys-link nav-wide" href="https://blog.arn0.org/" target="_blank" rel="noopener"><span>BLOG</span><span aria-hidden="true">↗</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="/" class="nav-link"><i aria-hidden="true"></i><span>HOME</span></a>
+      <a href="https://blog.arn0.org/" class="nav-link" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>BLOG</span></a>
     </nav>
+    <div class="site-tools">
+      <a class="tool" href="https://blog.arn0.org/" target="_blank" rel="noopener" aria-label="博客"><span class="tool-label">BLOG</span><span aria-hidden="true">↗</span></a>
+    </div>
   </header>
 
-  <main class="notice" id="main">
-    <p class="kicker"><span>INTERNAL DATABASE</span><i aria-hidden="true">/</i><span>ERROR 404</span></p>
-    <h1 class="file-number">404</h1>
-    <div class="callout-rule" aria-hidden="true"><i></i><span></span></div>
-    <p>你访问的档案不存在，或已被移出当前索引。</p>
-    <div class="btn-row">
-      <a class="btn-solid" href="/"><span>RETURN HOME</span><span aria-hidden="true">↗</span></a>
-      <a class="btn-outline" href="https://blog.arn0.org/" target="_blank" rel="noopener"><span>VISIT BLOG</span><span aria-hidden="true">↗</span></a>
-    </div>
+  <main id="main" class="site-main">
+    <section class="page-masthead wrap" aria-labelledby="nf-title">
+      <div class="kicker">INTERNAL DATABASE <span>/</span> ERROR 404</div>
+      <h1 class="page-title page-title--huge" id="nf-title">404</h1>
+      <div class="mast-row">
+        <p class="mast-desc">你访问的档案不存在，或已被移出当前索引。返回终端继续抽取其他档案，或前往博客检索全文。</p>
+        <div class="mast-meta"><span>STATUS · FILE MISSING</span><span data-404-path></span></div>
+      </div>
+      <div class="notfound-box">
+        <div class="notfound-terminal">
+          <div><span>›</span><b>ARN0 TERMINAL</b> — QUERY RETURNED 0 RECORDS</div>
+          <div><span>›</span>ACCESS DENIED · FILE NOT FOUND IN INTERNAL DATABASE</div>
+          <div><span>›</span>RE-INITIALIZE OR RETURN TO THE ARCHIVE INDEX</div>
+        </div>
+        <div class="notfound-actions">
+          <a class="btn-dark" href="/"><span>RETURN HOME</span><span aria-hidden="true">↗</span></a>
+          <a class="btn-dark" href="https://blog.arn0.org/" target="_blank" rel="noopener"><span>VISIT BLOG</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-row">
-      <span>ARN0.ORG <i aria-hidden="true">/</i> SESSION AUTHORIZED</span>
-      <span>POWERED BY ARN0</span>
-    </div>
+  <footer class="site-foot wrap">
+    <div class="foot-left"><i class="foot-sq" aria-hidden="true"></i><span>SESSION AUTHORIZED</span></div>
+    <div class="foot-right"><span class="foot-author">ARN0</span><span class="foot-slash" aria-hidden="true">/</span><span class="foot-clock" data-clock>00:00:00</span></div>
   </footer>
 </body>
 </html>

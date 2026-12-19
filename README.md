@@ -2,7 +2,7 @@
 
 Arn0 的个人主页，通过 GitHub Pages 发布，自定义域名为 [arn0.org](https://arn0.org)。
 
-纯静态、零构建、无第三方运行时依赖。首页是一台 RhineLabUI 风格的「ANALYSIS OS」档案终端：在可交互的三维档案阵列中抽取档案，按 `ACCESS FILE` 跳转到 [blog.arn0.org](https://blog.arn0.org) 的精选文章。
+纯静态、零构建、无第三方运行时依赖。首页是一台与 blog.arn0.org 同源的 RhineLab「ANALYSIS OS」档案终端：在可交互的三维档案阵列中抽取档案，按 `ACCESS FILE` 跳转到 [blog.arn0.org](https://blog.arn0.org) 的精选文章。
 
 ## 结构
 
@@ -10,8 +10,11 @@ Arn0 的个人主页，通过 GitHub Pages 发布，自定义域名为 [arn0.org
 | --- | --- |
 | `index.html` | 首页：档案终端、精选文章索引、操作员档案 |
 | `404.html` | 自定义 404 页面 |
-| `assets/style.css` | 全站样式（原生 CSS，含暗色与减少动态效果） |
-| `assets/home.js` | 档案阵列渲染、选择动效、开场序列、检索与偏好设置 |
+| `assets/style.css` | 全站样式（取自 MIT 许可的 RhineLab Hugo 主题：main/hero/archive/modals/responsive） |
+| `assets/hero.js` | 档案阵列渲染与手势（适配自 RhineLab 主题 `hero.js`，MIT） |
+| `assets/home.js` | 档案数据、开场序列、检索与偏好设置 |
+| `assets/rhine-lab-card*.svg` | 卡片贴图（RhineLab 主题，MIT；署名改为 ARN0, LLC.） |
+| `assets/LICENSE-rhinlab-theme.txt` | RhineLab Hugo 主题 MIT 许可 |
 | `favicon.ico` | 站点图标 |
 | `CNAME` | GitHub Pages 自定义域名 |
 | `robots.txt` | 爬虫规则 |
