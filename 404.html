@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-motion="full" data-grain="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>404 – Arn0</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#eae5e1">
+  <link rel="icon" href="/favicon.ico">
+  <script>
+    (function () {
+      var d = document.documentElement, e = {};
+      try { e = JSON.parse(localStorage.getItem("rl-prefs") || "{}") || {}; } catch (_) { e = {}; }
+      d.setAttribute("data-theme", e.theme === "dark" ? "dark" : "light");
+      var reduce = "motion" in e ? e.motion === "reduce" : !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      d.setAttribute("data-motion", reduce ? "reduce" : "full");
+      d.setAttribute("data-grain", e.grain === false ? "off" : "on");
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-glow"></div>
+    <div class="ambient-vignette"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="site-head">
+    <a class="brand" href="/" aria-label="Arn0 首页">
+      <span class="brand-l1">ARN0</span>
+      <span class="brand-l2">SYNTHESIZE INFORMATION</span>
+      <span class="brand-l3"><span>ANALYSIS</span><b>OS</b></span>
+    </a>
+    <nav class="system-nav" aria-label="站点导航">
+      <a class="sys-link" href="/" aria-label="返回首页"><span>HOME</span><span aria-hidden="true">↗</span></a>
+      <a class="sys-link nav-wide" href="https://blog.arn0.org/" target="_blank" rel="noopener"><span>BLOG</span><span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="notice" id="main">
+    <p class="kicker"><span>INTERNAL DATABASE</span><i aria-hidden="true">/</i><span>ERROR 404</span></p>
+    <h1 class="file-number">404</h1>
+    <div class="callout-rule" aria-hidden="true"><i></i><span></span></div>
+    <p>你访问的档案不存在，或已被移出当前索引。</p>
+    <div class="btn-row">
+      <a class="btn-solid" href="/"><span>RETURN HOME</span><span aria-hidden="true">↗</span></a>
+      <a class="btn-outline" href="https://blog.arn0.org/" target="_blank" rel="noopener"><span>VISIT BLOG</span><span aria-hidden="true">↗</span></a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>ARN0.ORG <i aria-hidden="true">/</i> SESSION AUTHORIZED</span>
+      <span>POWERED BY ARN0</span>
+    </div>
+  </footer>
+</body>
+</html>

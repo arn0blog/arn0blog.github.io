@@ -1,47 +1,588 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN" data-theme="light" data-motion="full" data-grain="on">
 <head>
   <meta charset="utf-8">
-  <title>Arn0</title>
-  <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arn0 · ANALYSIS OS</title>
+  <meta name="description" content="Arn0 的个人主页：热爱折腾，喜欢开源，欢迎交换友链。在 RhineLab 风格的档案终端中抽取并阅读精选博客文章。">
+  <meta name="theme-color" content="#eae5e1">
+  <link rel="canonical" href="https://arn0.org/">
+  <link rel="icon" href="/favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://arn0.org/">
+  <meta property="og:title" content="Arn0 · ANALYSIS OS">
+  <meta property="og:description" content="Arn0 的个人主页：热爱折腾，喜欢开源，欢迎交换友链。">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Arn0 · ANALYSIS OS">
+  <meta name="twitter:description" content="Arn0 的个人主页：热爱折腾，喜欢开源，欢迎交换友链。">
+  <script>
+    (function () {
+      var d = document.documentElement, e = {};
+      try { e = JSON.parse(localStorage.getItem("rl-prefs") || "{}") || {}; } catch (_) { e = {}; }
+      d.setAttribute("data-theme", e.theme === "dark" ? "dark" : "light");
+      var reduce = "motion" in e ? e.motion === "reduce" : !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      d.setAttribute("data-motion", reduce ? "reduce" : "full");
+      d.setAttribute("data-grain", e.grain === false ? "off" : "on");
+      var booted = false;
+      try { booted = sessionStorage.getItem("rl-booted") === "1"; } catch (_) { booted = false; }
+      if (e.boot !== false && !booted && !reduce) d.classList.add("boot-is-pending");
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-  <header class="hero is-info">
-    <div class="hero-body">
-      <div class="container has-text-centered">
-        <h1 class="title is-4">Hi I'm Arn0</h1>
-      </div>
-    </div>
-    <div class="hero-foot">
-      <nav class="tabs is-centered">
-        <ul>
-          <li><a href="https://blog.arn0.org" target="_blank">Blog</a></li>
-          <li><a href="https://github.com/jsuse" target="_blank">Github</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <a class="skip-link" href="#main">跳过开场，直达内容</a>
 
-  <div class="container">
-    <section class="section">
-      <h2 class="title is-5">About</h2>
-      <p>热爱折腾，喜欢开源的东西．另外，欢迎交换<a href="https://blog.arn0.org/links/">友链</a>～</p>
-    </section>
-
-    <section class="section">
-      <h2 class="title is-5">Contact</h2>
-      <p>Mail: <a href="mailto:arn0.maxlv@gmail.com">arn0.maxlv@gmail.com</a></p>
-      <p>Telegram: <a href="https://t.me/arn0w">@Arn0W</a></p>
-      <p>Twitter: <a href="https://twitter.com/icearn0">@icearn0</a></p>
-    </section>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-glow"></div>
+    <div class="ambient-vignette"></div>
+    <div class="grain"></div>
   </div>
 
-  <footer class="footer">
-    <div class="content has-text-centered">
-      <p><a href="https://arn0.org/Status/">UptimeRobot</a></p>
-      <p>Design by: <a href="chat.openai.com">ChatGPT</a></p>
+  <div class="boot" id="boot">
+    <div class="boot-top">
+      <span class="brand boot-brand">
+        <span class="brand-l1">ARN0</span>
+        <span class="brand-l2">SYNTHESIZE INFORMATION</span>
+        <span class="brand-l3"><span>ANALYSIS</span><b>OS</b></span>
+      </span>
+      <button class="boot-enter" type="button" data-boot-skip>ENTER SYSTEM <span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="boot-stage">
+      <div class="boot-mark" aria-hidden="true">
+        <svg viewBox="0 0 176 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path class="draw" d="M24 49C13 49 6 42 6 36s7-13 18-13c14 0 22 13 32 24 10 11 18 15 29 15 11 0 18-6 18-14s-7-14-18-14c-11 0-19 4-29 15-10 11-18 14-32 14"/>
+          <circle class="fade" cx="88" cy="41" r="4" fill="currentColor" stroke="none"/>
+          <path class="fade" d="M150 10v14m-7-7h14"/>
+        </svg>
+      </div>
+      <ul class="boot-lines" aria-hidden="true">
+        <li data-boot-line>ARN0 TERMINAL — BOOT SEQUENCE</li>
+        <li data-boot-line>ID CONFIRMED : GUEST</li>
+        <li data-boot-line>REQUEST RECEIVED</li>
+        <li data-boot-line>START PROCESSING...</li>
+        <li data-boot-line class="is-accent">ACCESS GRANTED</li>
+      </ul>
+    </div>
+    <div class="boot-foot">
+      <span>PRESS ANY KEY TO SKIP</span>
+      <span>POWERED BY <b>ARN0</b><i aria-hidden="true"></i></span>
+    </div>
+  </div>
+
+  <header class="site-head">
+    <a class="brand" href="/" aria-label="Arn0 首页">
+      <span class="brand-l1">ARN0</span>
+      <span class="brand-l2">SYNTHESIZE INFORMATION</span>
+      <span class="brand-l3"><span>ANALYSIS</span><b>OS</b></span>
+    </a>
+    <nav class="system-nav" aria-label="站点导航">
+      <a class="sys-link" href="https://blog.arn0.org/" target="_blank" rel="noopener"><span>BLOG</span><span aria-hidden="true">↗</span></a>
+      <a class="sys-link nav-wide" href="https://github.com/jsuse" target="_blank" rel="noopener"><span>GITHUB</span><span aria-hidden="true">↗</span></a>
+      <button class="sys-btn" type="button" data-open-index aria-label="打开档案索引检索" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.9 12.9 17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="sys-label">ARCHIVE INDEX</span>
+        <span class="key sys-label" aria-hidden="true">/</span>
+      </button>
+      <button class="sys-btn" type="button" data-open-settings aria-label="打开系统设置" aria-haspopup="dialog" title="SYSTEM SETTINGS">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.2V10l2.6 1.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="10" r="1.1" fill="currentColor"/></svg>
+        <span class="sys-label">SYSTEM</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1 class="sr-only">Arn0 的个人主页 — ANALYSIS OS 档案终端</h1>
+
+    <section class="terminal" id="terminal" aria-label="精选档案阵列">
+      <canvas class="terminal-canvas" id="archive-canvas" aria-hidden="true"></canvas>
+      <div class="terminal-veil" aria-hidden="true"></div>
+
+      <div class="hud">
+        <div class="callout" id="callout">
+          <p class="kicker"><span>INTERNAL DATABASE</span><i aria-hidden="true">/</i><span id="hero-col-en">部署实践</span></p>
+          <p class="file-number" aria-live="polite">FILE NUMBER: <span class="roll-text" id="file-code">X-013</span></p>
+          <div class="callout-rule" aria-hidden="true"><i></i><span></span></div>
+          <div class="doc-meta">
+            <span class="doc-title roll-text" id="doc-title">腾讯云CI自动构建Hexo</span>
+            <span class="doc-cat" id="doc-cat">HEXO · 2019.12.25</span>
+          </div>
+          <p class="doc-summary" id="doc-summary">从 Jenkinsfile 到 Coding 域名绑定，用腾讯云 CI 自动构建并发布 Hexo 博客的完整流程。</p>
+          <a class="access-link" id="access-link" href="https://blog.arn0.org/post/%E8%85%BE%E8%AE%AF%E4%BA%91ci%E8%87%AA%E5%8A%A8%E6%9E%84%E5%BB%BAhexo/" target="_blank" rel="noopener">
+            <span>ACCESS FILE</span><span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="dock-ticks">
+          <button class="arrow-btn" type="button" id="doc-prev" aria-label="上一份档案">↑</button>
+          <div class="ticks" id="hero-ticks" role="group" aria-label="档案刻度">
+            <button class="tick" type="button" data-tick="0" aria-label="第 1 份档案" aria-current="true"></button>
+            <button class="tick" type="button" data-tick="1" aria-label="第 2 份档案" aria-current="false"></button>
+            <button class="tick" type="button" data-tick="2" aria-label="第 3 份档案" aria-current="false"></button>
+            <button class="tick" type="button" data-tick="3" aria-label="第 4 份档案" aria-current="false"></button>
+          </div>
+          <button class="arrow-btn" type="button" id="doc-next" aria-label="下一份档案">↓</button>
+        </div>
+
+        <div class="dock">
+          <div class="dock-count">
+            <span class="tiny-label">ARCHIVE / SELECT</span>
+            <div class="count-row">
+              <span class="count-current" id="hero-index">01</span>
+              <span class="count-sep" aria-hidden="true">/</span>
+              <span class="count-total"><b id="hero-total">04</b></span>
+            </div>
+          </div>
+          <div class="dock-nav">
+            <div class="col-switch">
+              <button class="arrow-btn" type="button" id="col-prev" aria-label="上一分类">←</button>
+              <div class="col-caption">
+                <span class="tiny-label">COLUMN <b id="hero-col-index">01</b> / 05</span>
+                <strong class="col-name roll-text" id="hero-col-name">部署实践</strong>
+              </div>
+              <button class="arrow-btn" type="button" id="col-next" aria-label="下一分类">→</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="hint" aria-hidden="true"><kbd>←</kbd> <kbd>→</kbd> 切换分类 <i>/</i> <kbd>↑</kbd> <kbd>↓</kbd> 前后档案 <i>/</i> <kbd>ENTER</kbd> 读取</p>
+        <p class="powered" aria-hidden="true">POWERED BY <b>ARN0</b><i></i></p>
+
+        <div class="hud-foot">
+          <span class="session"><i class="status-light" aria-hidden="true"></i>SESSION AUTHORIZED</span>
+          <span class="foot-clock" aria-hidden="true">ARN0 <i>/</i> <span id="clock">00:00:00</span></span>
+          <button class="reinit" type="button" data-replay-boot>REINITIALIZE <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive-section" id="archive" aria-labelledby="archive-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">ARCHIVE INDEX <i>/</i> 档案索引</p>
+            <h2 class="section-title" id="archive-title">CURATED FILES</h2>
+          </div>
+          <div class="section-meta">
+            <span>20 FILES INDEXED</span>
+            <span>FROM BLOG.ARN0.ORG</span>
+          </div>
+        </div>
+
+        <div class="index-table">
+          <div class="index-head" aria-hidden="true">
+            <span>FILE / 档案</span>
+            <span>TITLE / 标题</span>
+            <span>DEPARTMENT / 科室</span>
+            <span>DATE / 日期</span>
+            <span>ACCESS</span>
+          </div>
+
+          <a class="index-row" href="https://blog.arn0.org/post/%E8%85%BE%E8%AE%AF%E4%BA%91ci%E8%87%AA%E5%8A%A8%E6%9E%84%E5%BB%BAhexo/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-013</span></span>
+            <span class="col-title">
+              <span class="row-title">腾讯云CI自动构建Hexo</span>
+              <span class="row-sub">从 Jenkinsfile 到 Coding 域名绑定，用腾讯云 CI 自动构建并发布 Hexo 博客的完整流程。</span>
+              <span class="row-meta">部署实践 <i aria-hidden="true">·</i> 2019.12.25</span>
+            </span>
+            <span class="col-dept">部署实践</span>
+            <span class="col-date">2019.12.25</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/hexo-%E9%83%A8%E7%BD%B2%E5%88%B0%E8%87%AA%E5%B7%B1%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-017</span></span>
+            <span class="col-title">
+              <span class="row-title">Hexo 部署到自己的服务器</span>
+              <span class="row-sub">自建 WebServer、SSL 证书与 webhook 自动部署，把 Hexo 搬到自己的服务器上。</span>
+              <span class="row-meta">部署实践 <i aria-hidden="true">·</i> 2020.02.02</span>
+            </span>
+            <span class="col-dept">部署实践</span>
+            <span class="col-date">2020.02.02</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%83%A8%E7%BD%B2hexo-admin/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-020</span></span>
+            <span class="col-title">
+              <span class="row-title">服务器部署Hexo-admin</span>
+              <span class="row-sub">用 Hexo-admin 搭建在线写作后台，配合 pm2、Caddy 与 Systemd 完成部署。</span>
+              <span class="row-meta">部署实践 <i aria-hidden="true">·</i> 2020.03.10</span>
+            </span>
+            <span class="col-dept">部署实践</span>
+            <span class="col-date">2020.03.10</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/%E4%BD%BF%E7%94%A8cms%E7%AE%A1%E7%90%86hexo%E6%96%87%E7%AB%A0/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-018</span></span>
+            <span class="col-title">
+              <span class="row-title">使用CMS管理Hexo文章</span>
+              <span class="row-sub">接入 Netlify CMS 与 Identity，让静态博客也能拥有在线可视化编辑体验。</span>
+              <span class="row-meta">部署实践 <i aria-hidden="true">·</i> 2020.02.07</span>
+            </span>
+            <span class="col-dept">部署实践</span>
+            <span class="col-date">2020.02.07</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/wordpress%E5%8D%9A%E5%AE%A2%E5%AE%89%E5%85%A8%E4%BC%98%E5%8C%96/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-005</span></span>
+            <span class="col-title">
+              <span class="row-title">WordPress博客安全优化</span>
+              <span class="row-sub">从操作系统与 LNMP 基础加固到 WordPress 自身，系统梳理博客安全防护要点。</span>
+              <span class="row-meta">安全加固 <i aria-hidden="true">·</i> 2019.11.18</span>
+            </span>
+            <span class="col-dept">安全加固</span>
+            <span class="col-date">2019.11.18</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/gcp-%E9%98%B2%E7%81%AB%E5%A2%99%E5%8F%AA%E5%85%81%E8%AE%B8cdn-ip%E8%AE%BF%E9%97%AE-%E4%BF%9D%E6%8A%A4%E6%BA%90%E7%AB%99/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-010</span></span>
+            <span class="col-title">
+              <span class="row-title">GCP 防火墙只允许CDN IP访问 保护源站</span>
+              <span class="row-sub">在 GCP 防火墙上只放行 CDN 回源 IP，防止源站被绕过 CDN 直接攻击。</span>
+              <span class="row-meta">安全加固 <i aria-hidden="true">·</i> 2019.11.18</span>
+            </span>
+            <span class="col-dept">安全加固</span>
+            <span class="col-date">2019.11.18</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/nginx%E5%8F%AA%E5%85%81%E8%AE%B8cdn-ip%E8%AE%BF%E9%97%AE-%E9%9A%90%E8%97%8F%E5%8E%9F%E7%AB%99/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-009</span></span>
+            <span class="col-title">
+              <span class="row-title">Nginx只允许CDN IP访问 隐藏原站</span>
+              <span class="row-sub">提取 CDN 回源 IP 写入 Nginx 白名单，让源站只接受来自 CDN 的请求。</span>
+              <span class="row-meta">安全加固 <i aria-hidden="true">·</i> 2019.11.18</span>
+            </span>
+            <span class="col-dept">安全加固</span>
+            <span class="col-date">2019.11.18</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/nginx%E7%A6%81%E6%AD%A2ip%E7%9B%B4%E6%8E%A5%E8%AE%BF%E9%97%AE%E5%8F%AA%E5%85%81%E8%AE%B8%E5%9F%9F%E5%90%8D%E8%AE%BF%E9%97%AE/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-007</span></span>
+            <span class="col-title">
+              <span class="row-title">Nginx禁止IP直接访问，只允许域名访问</span>
+              <span class="row-sub">关闭 Nginx 空主机头，避免服务器被恶意域名指向与扫描探测。</span>
+              <span class="row-meta">安全加固 <i aria-hidden="true">·</i> 2019.11.18</span>
+            </span>
+            <span class="col-dept">安全加固</span>
+            <span class="col-date">2019.11.18</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/wordpress-%E9%80%9F%E5%BA%A6%E4%BC%98%E5%8C%96%E4%B9%8B-cloudflare-workers-%E6%8F%90%E9%AB%98-wordpress-%E9%80%9F%E5%BA%A6/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-011</span></span>
+            <span class="col-title">
+              <span class="row-title">Wordpress 速度优化之 Cloudflare Workers 提高 WordPress 速度</span>
+              <span class="row-sub">借助 Cloudflare Workers 拦截并缓存请求，提升 WordPress 访问速度。</span>
+              <span class="row-meta">性能效率 <i aria-hidden="true">·</i> 2019.11.18</span>
+            </span>
+            <span class="col-dept">性能效率</span>
+            <span class="col-date">2019.11.18</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/fix_jsdelivr_res/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-026</span></span>
+            <span class="col-title">
+              <span class="row-title">记 | 修复Jsdelivr静态资源</span>
+              <span class="row-sub">排查 jsDelivr 静态资源集体失效的原因，并通过发布版本的方式修复引用。</span>
+              <span class="row-meta">性能效率 <i aria-hidden="true">·</i> 2020.05.19</span>
+            </span>
+            <span class="col-dept">性能效率</span>
+            <span class="col-date">2020.05.19</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/make%E5%BF%AB%E9%80%9F%E6%8F%90%E4%BA%A4%E4%BB%A3%E7%A0%81%E5%88%B0%E8%BF%9C%E7%A8%8B%E4%BB%93%E5%BA%93/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-014</span></span>
+            <span class="col-title">
+              <span class="row-title">Make快速提交代码到远程仓库</span>
+              <span class="row-sub">写一个 Makefile，把保存、提交与推送浓缩成一行命令。</span>
+              <span class="row-meta">性能效率 <i aria-hidden="true">·</i> 2019.12.26</span>
+            </span>
+            <span class="col-dept">性能效率</span>
+            <span class="col-date">2019.12.26</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/linux%E4%B8%8B%E5%87%8F%E5%B0%91ssd%E7%A3%A8%E6%8D%9F/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-004</span></span>
+            <span class="col-title">
+              <span class="row-title">Linux下减少SSD磨损</span>
+              <span class="row-sub">调整 swap 与挂载参数，把高频写入交给内存，延长 SSD 寿命。</span>
+              <span class="row-meta">性能效率 <i aria-hidden="true">·</i> 2019.11.18</span>
+            </span>
+            <span class="col-dept">性能效率</span>
+            <span class="col-date">2019.11.18</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/halo%E4%B8%BB%E9%A2%98%E5%AE%9A%E5%88%B6%E5%AF%92%E5%B1%B1%E5%90%AF%E7%94%A8disqusjs/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-023</span></span>
+            <span class="col-title">
+              <span class="row-title">Halo主题定制——寒山启用DisqusJS</span>
+              <span class="row-sub">为 Halo 寒山主题接入 DisqusJS，处理配置、PJAX 与夜间模式等细节。</span>
+              <span class="row-meta">博客折腾 <i aria-hidden="true">·</i> 2020.04.12</span>
+            </span>
+            <span class="col-dept">博客折腾</span>
+            <span class="col-date">2020.04.12</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/unofficial_--sakura_incomplete_configuration_tutorial/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-008</span></span>
+            <span class="col-title">
+              <span class="row-title">非官方 · Sakura不完全配置教程</span>
+              <span class="row-sub">整理 Sakura 主题高频问题：时光轴、带头像友链页面与导航栏图标。</span>
+              <span class="row-meta">博客折腾 <i aria-hidden="true">·</i> 2019.11.18</span>
+            </span>
+            <span class="col-dept">博客折腾</span>
+            <span class="col-date">2019.11.18</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/hello-halo/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-022</span></span>
+            <span class="col-title">
+              <span class="row-title">Halo你好，Hexo再见。</span>
+              <span class="row-sub">记录从 Hexo 迁移到 Halo 的过程，以及一款个人博客系统的真实需求。</span>
+              <span class="row-meta">博客折腾 <i aria-hidden="true">·</i> 2020.04.11</span>
+            </span>
+            <span class="col-dept">博客折腾</span>
+            <span class="col-date">2020.04.11</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/change-to-sakura-theme/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-021</span></span>
+            <span class="col-title">
+              <span class="row-title">又换主题了</span>
+              <span class="row-sub">从 Suka 到 Sakura，聊聊兜兜转转又换回旧主题的心路历程。</span>
+              <span class="row-meta">博客折腾 <i aria-hidden="true">·</i> 2020.03.11</span>
+            </span>
+            <span class="col-dept">博客折腾</span>
+            <span class="col-date">2020.03.11</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/the-social-contract-chapter10/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-027</span></span>
+            <span class="col-title">
+              <span class="row-title">书摘 | 《社会契约论》第十章 论政府的滥用权力和衰退的倾向</span>
+              <span class="row-sub">卢梭《社会契约论》第十章全文摘录：论政府的滥用权力与衰退倾向。</span>
+              <span class="row-meta">阅读与随想 <i aria-hidden="true">·</i> 2020.05.29</span>
+            </span>
+            <span class="col-dept">阅读与随想</span>
+            <span class="col-date">2020.05.29</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/%E4%BC%AA%E5%BC%80%E7%AE%B1-wifi%E7%89%88%E5%B0%8F%E7%B1%B3%E6%99%BA%E8%83%BD%E6%8F%92%E5%BA%A7/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-025</span></span>
+            <span class="col-title">
+              <span class="row-title">【伪开箱】 WIFI版小米智能插座</span>
+              <span class="row-sub">一次没有开箱图的伪开箱，以及被说明书坑到的智能插座配网经历。</span>
+              <span class="row-meta">阅读与随想 <i aria-hidden="true">·</i> 2020.04.25</span>
+            </span>
+            <span class="col-dept">阅读与随想</span>
+            <span class="col-date">2020.04.25</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/2020-server-error-responses/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-028</span></span>
+            <span class="col-title">
+              <span class="row-title">2020 World Error Responses</span>
+              <span class="row-sub">写在魔幻 2020 年末的年度随想：疫情、工作与生活的一些牢骚话。</span>
+              <span class="row-meta">阅读与随想 <i aria-hidden="true">·</i> 2020.12.31</span>
+            </span>
+            <span class="col-dept">阅读与随想</span>
+            <span class="col-date">2020.12.31</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="index-row" href="https://blog.arn0.org/post/page-add-covid-19-map/" target="_blank" rel="noopener">
+            <span class="col-no"><i class="row-mark" aria-hidden="true">+</i><span>X-024</span></span>
+            <span class="col-title">
+              <span class="row-title">为页面添加COVID-19疫情地图</span>
+              <span class="row-sub">用现成组件给页面嵌入疫情地图，并记录尺寸调整与嵌入过程。</span>
+              <span class="row-meta">阅读与随想 <i aria-hidden="true">·</i> 2020.04.14</span>
+            </span>
+            <span class="col-dept">阅读与随想</span>
+            <span class="col-date">2020.04.14</span>
+            <span class="col-access"><span class="row-status">AUTHORIZED</span><span class="row-arrow" aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="operator-section" id="operator" aria-labelledby="operator-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">OPERATOR <i>/</i> 操作员档案</p>
+            <h2 class="section-title" id="operator-title">ABOUT &amp; CONTACT</h2>
+          </div>
+          <div class="section-meta">
+            <span>FILE X-000</span>
+            <span>STATUS · ONLINE</span>
+          </div>
+        </div>
+
+        <div class="operator-grid">
+          <div>
+            <p class="op-kicker">ABOUT / 关于</p>
+            <p class="operator-name">Hi, I'm Arn0</p>
+            <p class="operator-role">个人主页 · 热爱折腾，喜欢开源</p>
+            <p class="operator-about">热爱折腾，喜欢开源的东西．另外，欢迎交换<a href="https://blog.arn0.org/links/" target="_blank" rel="noopener">友链</a>～<br>这个主页是一台 ANALYSIS OS 风格的档案终端：在上方阵列里抽取一份档案，就是博客里的一篇精选文章，按 ACCESS FILE 即可跳转阅读。</p>
+            <div class="btn-row">
+              <a class="btn-solid" href="https://blog.arn0.org/" target="_blank" rel="noopener"><span>VISIT BLOG</span><span aria-hidden="true">↗</span></a>
+              <a class="btn-outline" href="https://github.com/jsuse" target="_blank" rel="noopener"><span>GITHUB</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <dl class="meta-grid">
+            <div class="meta-item">
+              <dt>MAIL / 邮箱</dt>
+              <dd><a href="mailto:arn0.maxlv@gmail.com">arn0.maxlv@gmail.com</a></dd>
+            </div>
+            <div class="meta-item">
+              <dt>TELEGRAM</dt>
+              <dd><a href="https://t.me/arn0w" target="_blank" rel="noopener">@Arn0W</a></dd>
+            </div>
+            <div class="meta-item">
+              <dt>TWITTER / X</dt>
+              <dd><a href="https://twitter.com/icearn0" target="_blank" rel="noopener">@icearn0</a></dd>
+            </div>
+            <div class="meta-item">
+              <dt>FRIENDS / 友链</dt>
+              <dd><a href="https://blog.arn0.org/links/" target="_blank" rel="noopener">交换友链 ↗</a></dd>
+            </div>
+            <div class="meta-item">
+              <dt>STATUS / 站点状态</dt>
+              <dd><a href="https://arn0.org/Status/" target="_blank" rel="noopener">UptimeRobot ↗</a></dd>
+            </div>
+            <div class="meta-item">
+              <dt>OPERATOR / 状态</dt>
+              <dd><span class="dot" aria-hidden="true"></span>已接入 · 欢迎交流</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>ARN0.ORG <i aria-hidden="true">/</i> <i aria-hidden="true">SESSION AUTHORIZED</i></span>
+      <span>DESIGN · RHINELABUI INSPIRED <i aria-hidden="true">/</i> POWERED BY ARN0</span>
     </div>
   </footer>
+
+  <dialog class="modal" id="index-modal" aria-labelledby="index-title">
+    <div class="modal-inner">
+      <div class="modal-top">
+        <span>ARN0 / ARCHIVE DIRECTORY</span>
+        <button class="modal-close" type="button" data-close aria-label="关闭档案检索">CLOSE ×</button>
+      </div>
+      <div class="modal-body">
+        <h2 class="modal-title" id="index-title">ARCHIVE INDEX</h2>
+        <p class="modal-sub">内部档案检索 · 搜索编号、标题或分类</p>
+        <label class="search-field">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.9 12.9 17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="sr-only">搜索档案</span>
+          <input id="search-input" type="search" inputmode="search" autocomplete="off" placeholder="输入编号、标题或分类…">
+        </label>
+        <div class="result-meta">
+          <span id="search-count">20 RECORDS FOUND</span>
+          <span>INTERNAL DATABASE CONNECTED</span>
+        </div>
+        <ul class="result-list" id="search-results"></ul>
+        <p class="empty-state" id="search-empty" hidden>没有匹配的档案，换个关键词试试。</p>
+      </div>
+      <div class="modal-foot">
+        <span>ESC 关闭 · ENTER 读取</span>
+        <span>ARN0 · 20 DOCUMENTS</span>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="settings-modal" aria-labelledby="settings-title">
+    <div class="modal-inner">
+      <div class="modal-top">
+        <span>ARN0 / SYSTEM PREFERENCES</span>
+        <button class="modal-close" type="button" data-close aria-label="关闭系统设置">CLOSE ×</button>
+      </div>
+      <div class="modal-body">
+        <h2 class="modal-title" id="settings-title">SYSTEM SETTINGS</h2>
+        <p class="modal-sub">终端偏好设置</p>
+
+        <div class="setting-row">
+          <div>
+            <strong>DARK SURFACE</strong>
+            <span>暗色终端 · #11181B</span>
+          </div>
+          <label class="switch">
+            <span class="sr-only">切换暗色终端</span>
+            <input type="checkbox" id="pref-dark">
+            <i aria-hidden="true"></i>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>REDUCED MOTION</strong>
+            <span>减少阵列波动、呼吸与滚动文字动效</span>
+          </div>
+          <label class="switch">
+            <span class="sr-only">减少动态效果</span>
+            <input type="checkbox" id="pref-motion">
+            <i aria-hidden="true"></i>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>FILM GRAIN</strong>
+            <span>纸面颗粒与暗角质感</span>
+          </div>
+          <label class="switch">
+            <span class="sr-only">切换纸面颗粒质感</span>
+            <input type="checkbox" id="pref-grain">
+            <i aria-hidden="true"></i>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>BOOT SEQUENCE</strong>
+            <span>首次访问时的开场身份验证序列</span>
+          </div>
+          <button class="btn-outline" type="button" data-replay-boot><span>REPLAY</span><span aria-hidden="true">▸</span></button>
+        </div>
+
+        <dl class="kbd-list">
+          <dt>← →</dt>
+          <dd>切换分类</dd>
+          <dt>↑ ↓</dt>
+          <dd>前后翻阅档案</dd>
+          <dt>ENTER</dt>
+          <dd>读取当前档案</dd>
+          <dt>/</dt>
+          <dd>打开档案检索</dd>
+          <dt>ESC</dt>
+          <dd>关闭弹窗</dd>
+        </dl>
+      </div>
+      <div class="modal-foot">
+        <span>ARN0 · ARCHIVE OPERATOR · 20 FILES INDEXED</span>
+        <span>ANALYSIS OS / 1.0</span>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/assets/home.js" defer></script>
 </body>
 </html>
