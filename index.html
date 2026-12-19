@@ -49,25 +49,26 @@
       <button class="boot-enter" type="button" data-boot-skip>ENTER SYSTEM <span aria-hidden="true">↗</span></button>
     </div>
     <div class="boot-stage">
-      <div class="boot-mark" aria-hidden="true">
-        <svg viewBox="0 0 176 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-          <path class="draw" d="M24 49C13 49 6 42 6 36s7-13 18-13c14 0 22 13 32 24 10 11 18 15 29 15 11 0 18-6 18-14s-7-14-18-14c-11 0-19 4-29 15-10 11-18 14-32 14"/>
-          <circle class="fade" cx="88" cy="41" r="4" fill="currentColor" stroke="none"/>
-          <path class="fade" d="M150 10v14m-7-7h14"/>
+      <div class="boot-logo" aria-hidden="true">
+        <svg viewBox="0 0 176 84" fill="none" stroke="currentColor" stroke-linecap="round">
+          <path class="boot-mark-line" pathLength="100" d="M22 66 L48 16 L74 66" stroke-width="7"/>
+          <path class="boot-mark-line boot-mark-line--b" pathLength="100" d="M34 48 H62" stroke-width="7"/>
+          <circle class="boot-mark-line boot-mark-line--c" pathLength="100" cx="122" cy="42" r="26" stroke-width="7"/>
+          <path class="boot-mark-line boot-mark-line--d" pathLength="100" d="M96 42 H148" stroke-width="7"/>
+          <circle class="boot-mark-dot" cx="88" cy="42" r="4.5" fill="currentColor" stroke="none"/>
         </svg>
+        <p class="boot-logo-cap">ARN0 · PERSONAL TERMINAL</p>
       </div>
-      <ul class="boot-lines" aria-hidden="true">
-        <li data-boot-line>ARN0 TERMINAL — BOOT SEQUENCE</li>
-        <li data-boot-line>ID CONFIRMED : GUEST</li>
-        <li data-boot-line>REQUEST RECEIVED</li>
-        <li data-boot-line>START PROCESSING...</li>
-        <li data-boot-line class="is-accent">ACCESS GRANTED</li>
-      </ul>
+      <div class="boot-lines" aria-hidden="true">
+        <p class="boot-line" data-boot-line><span class="boot-caret">›</span>ARN0 TERMINAL — BOOT SEQUENCE</p>
+        <p class="boot-line" data-boot-type data-boot-line><span class="boot-caret">›</span><span data-boot-type-text>ID CONFIRMED : GUEST</span></p>
+        <p class="boot-line boot-line--dim" data-boot-line><span class="boot-caret">›</span>REQUEST RECEIVED</p>
+        <p class="boot-line boot-line--dim" data-boot-line><span class="boot-caret">›</span>START PROCESSING...</p>
+      </div>
     </div>
-    <div class="boot-foot">
-      <span>PRESS ANY KEY TO SKIP</span>
-      <span>POWERED BY <b>ARN0</b><i aria-hidden="true"></i></span>
-    </div>
+    <p class="boot-caption" data-boot-caption>身份信息确认：访客</p>
+    <p class="boot-hint">PRESS ANY KEY TO SKIP</p>
+    <div class="boot-granted" aria-hidden="true"><i></i><span>ACCESS GRANTED</span></div>
   </div>
 
   <header class="site-head">
