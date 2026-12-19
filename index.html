@@ -78,38 +78,38 @@
   </div>
 
   <header class="site-head wrap" id="site-head">
-    <a class="brand" href="/" aria-label="Arn0 首页">
+    <a class="brand" href="/" aria-label="Arn0 首页" data-i18n-aria="aria-brand">
       <span class="brand-l1">ARN0</span>
       <span class="brand-l2">SYNTHESIZE INFORMATION</span>
       <span class="brand-l3"><span>ANALYSIS</span><span>OS</span></span>
     </a>
-    <nav class="site-nav" aria-label="站点导航">
+    <nav class="site-nav" aria-label="站点导航" data-i18n-aria="aria-nav">
       <a href="https://blog.arn0.org/" class="nav-link" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>BLOG</span></a>
       <a href="https://github.com/jsuse" class="nav-link" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>GITHUB</span></a>
       <a href="#operator" class="nav-link"><i aria-hidden="true"></i><span>ABOUT</span></a>
     </nav>
     <div class="site-tools">
-      <a class="tool" href="https://blog.arn0.org/" target="_blank" rel="noopener" aria-label="博客"><span class="tool-label">BLOG</span><span aria-hidden="true">↗</span></a>
+      <a class="tool" href="https://blog.arn0.org/" target="_blank" rel="noopener" aria-label="博客" data-i18n-aria="aria-blog"><span class="tool-label">BLOG</span><span aria-hidden="true">↗</span></a>
       <a class="tool" href="https://github.com/jsuse" target="_blank" rel="noopener" aria-label="GitHub"><span class="tool-label">GITHUB</span><span aria-hidden="true">↗</span></a>
       <button class="tool tool-lang" type="button" data-toggle-lang aria-label="Switch language / 切换语言" title="切换语言 / Switch Language">
         <span class="lang-code is-active" data-lang-code="zh">中</span>
         <span class="lang-sep" aria-hidden="true">/</span>
         <span class="lang-code" data-lang-code="en">EN</span>
       </button>
-      <button class="tool tool-search" type="button" data-open-search aria-label="打开档案检索">
+      <button class="tool tool-search" type="button" data-open-search aria-label="打开档案检索" data-i18n-aria="aria-open-search">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.9 12.9L17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         <span class="tool-label">ARCHIVE INDEX</span>
         <span class="key">/</span>
       </button>
-      <button class="tool tool-settings" type="button" data-open-settings aria-label="打开系统设置" title="SYSTEM SETTINGS">
+      <button class="tool tool-settings" type="button" data-open-settings aria-label="打开系统设置" data-i18n-aria="aria-open-settings" title="SYSTEM SETTINGS">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8.6 2.4h2.8l.4 1.9 1.3.8 1.8-.7 1.4 2.4-1.5 1.3v1.6l1.5 1.3-1.4 2.4-1.8-.7-1.3.8-.4 1.9H8.6l-.4-1.9-1.3-.8-1.8.7-1.4-2.4L5.2 11V9.4L3.7 8.1l1.4-2.4 1.8.7 1.3-.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
       </button>
     </div>
   </header>
 
   <main id="main" class="site-main">
-    <h1 class="sr-only">Arn0 的个人主页 — ANALYSIS OS 档案终端</h1>
-    <section class="hero" id="hero" data-hero data-card-img="/assets/rhine-lab-card.svg" data-card-img-dark="/assets/rhine-lab-card-dark.svg" aria-label="精选档案阵列">
+    <h1 class="sr-only" data-i18n="sr-title">Arn0 的个人主页 — ANALYSIS OS 档案终端</h1>
+    <section class="hero" id="hero" data-hero data-card-img="/assets/rhine-lab-card.svg" data-card-img-dark="/assets/rhine-lab-card-dark.svg" aria-label="精选档案阵列" data-i18n-aria="aria-hero">
       <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-hud">
         <div class="hero-select" aria-live="polite">
@@ -129,7 +129,7 @@
             <div class="hero-count-row">
               <span class="hero-index" data-hero-index>01</span>
               <span class="hero-total">/ <b data-hero-total>04</b></span>
-              <span class="hero-ticks" data-hero-ticks role="group" aria-label="档案刻度"></span>
+              <span class="hero-ticks" data-hero-ticks role="group" aria-label="档案刻度" data-i18n-aria="aria-ticks"></span>
             </div>
           </div>
           <div class="hero-column">
@@ -142,7 +142,7 @@
               </div>
             </div>
           </div>
-          <button class="hero-scroll-cue" type="button" data-hero-scroll aria-label="滚动到档案索引">
+          <button class="hero-scroll-cue" type="button" data-hero-scroll aria-label="滚动到档案索引" data-i18n-aria="aria-scroll-archive">
             <span>VIEW ALL FILES</span><i>ARCHIVE INDEX</i><span class="hero-scroll-cue-arrow" aria-hidden="true">↓</span>
           </button>
           <div class="hero-powered" aria-hidden="true">POWERED BY <b>ARN0</b><i></i></div>
@@ -427,7 +427,7 @@
       <button class="foot-action" type="button" data-replay-boot>REINITIALIZE <span aria-hidden="true">↗</span></button>
     </div>
   </footer>
-  <button class="to-top" type="button" data-to-top aria-label="返回顶部"><span aria-hidden="true">↑</span></button>
+  <button class="to-top" type="button" data-to-top aria-label="返回顶部" data-i18n-aria="aria-to-top"><span aria-hidden="true">↑</span></button>
 
   <div class="modal" id="search-modal" hidden>
     <div class="modal-backdrop" data-close-modal></div>
@@ -443,11 +443,11 @@
       </div>
       <div class="search-field">
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.6 15.6L21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <input id="search-input" type="search" placeholder="输入编号、标题或分类…" data-i18n-placeholder="search-ph" autocomplete="off" spellcheck="false" aria-label="搜索档案">
-        <button class="search-clear" type="button" data-search-clear aria-label="清空搜索" hidden>×</button>
+        <input id="search-input" type="search" placeholder="输入编号、标题或分类…" data-i18n-placeholder="search-ph" autocomplete="off" spellcheck="false" aria-label="搜索档案" data-i18n-aria="aria-search-input">
+        <button class="search-clear" type="button" data-search-clear aria-label="清空搜索" data-i18n-aria="aria-search-clear" hidden>×</button>
         <span class="key">ESC</span>
       </div>
-      <div class="search-chips" data-search-chips role="group" aria-label="分类筛选"></div>
+      <div class="search-chips" data-search-chips role="group" aria-label="分类筛选" data-i18n-aria="aria-search-chips"></div>
       <div class="search-table">
         <div class="search-thead" aria-hidden="true"><span data-i18n="th-file">FILE / 档案</span><span data-i18n="th-title">TITLE / 标题</span><span data-i18n="th-dept">DEPARTMENT / 分类</span><span data-i18n="th-access">ACCESS</span></div>
         <div class="search-results" data-search-results></div>
@@ -472,10 +472,10 @@
       </div>
       <div class="settings-operator"><span>ARN0</span><span class="dot-sep" aria-hidden="true">·</span><span>ARCHIVE OPERATOR</span><span class="dot-sep" aria-hidden="true">·</span><span data-i18n="files-indexed">20 FILES INDEXED</span></div>
       <div class="settings-body">
-        <div class="setting-row"><div class="setting-text"><strong>DARK SURFACE</strong><span data-i18n="set-theme">暗色终端 · #11181B</span></div><button class="switch" type="button" role="switch" aria-checked="true" data-pref="theme" aria-label="切换暗色终端"><i></i></button></div>
-        <div class="setting-row"><div class="setting-text"><strong>REDUCED MOTION</strong><span data-i18n="set-motion">减少阵列波动、拖动跟随与滚动文字动效</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-pref="motion" aria-label="减少动态效果"><i></i></button></div>
-        <div class="setting-row"><div class="setting-text"><strong>BOOT SEQUENCE</strong><span data-i18n="set-boot">首次访问时的开场身份验证序列</span></div><div class="setting-inline"><button class="text-action text-action--small" type="button" data-replay-boot>REPLAY <span aria-hidden="true">▸</span></button><button class="switch" type="button" role="switch" aria-checked="true" data-pref="boot" aria-label="启用开场序列"><i></i></button></div></div>
-        <div class="setting-row"><div class="setting-text"><strong>FILM GRAIN</strong><span data-i18n="set-grain">纸面颗粒与暗角质感</span></div><button class="switch" type="button" role="switch" aria-checked="true" data-pref="grain" aria-label="切换纸面颗粒"><i></i></button></div>
+        <div class="setting-row"><div class="setting-text"><strong>DARK SURFACE</strong><span data-i18n="set-theme">暗色终端 · #11181B</span></div><button class="switch" type="button" role="switch" aria-checked="true" data-pref="theme" aria-label="切换暗色终端" data-i18n-aria="aria-set-theme"><i></i></button></div>
+        <div class="setting-row"><div class="setting-text"><strong>REDUCED MOTION</strong><span data-i18n="set-motion">减少阵列波动、拖动跟随与滚动文字动效</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-pref="motion" aria-label="减少动态效果" data-i18n-aria="aria-set-motion"><i></i></button></div>
+        <div class="setting-row"><div class="setting-text"><strong>BOOT SEQUENCE</strong><span data-i18n="set-boot">首次访问时的开场身份验证序列</span></div><div class="setting-inline"><button class="text-action text-action--small" type="button" data-replay-boot>REPLAY <span aria-hidden="true">▸</span></button><button class="switch" type="button" role="switch" aria-checked="true" data-pref="boot" aria-label="启用开场序列" data-i18n-aria="aria-set-boot"><i></i></button></div></div>
+        <div class="setting-row"><div class="setting-text"><strong>FILM GRAIN</strong><span data-i18n="set-grain">纸面颗粒与暗角质感</span></div><button class="switch" type="button" role="switch" aria-checked="true" data-pref="grain" aria-label="切换纸面颗粒" data-i18n-aria="aria-set-grain"><i></i></button></div>
         <div class="settings-hairline"></div>
         <div class="keys-block">
           <div class="hud-label" data-i18n="keys-title">KEYBOARD CONTROLS</div>
@@ -498,5 +498,6 @@
 
   <script src="/assets/home.js" defer></script>
   <script src="/assets/hero.js" defer></script>
+  <script src="/assets/head.js" defer></script>
 </body>
 </html>

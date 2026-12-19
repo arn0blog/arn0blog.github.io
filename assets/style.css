@@ -34,7 +34,7 @@
   --font-sans: "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, Menlo, ui-monospace, monospace;
   --pad-x: clamp(20px, 3.4vw, 54px);
-  --head-h: 92px;
+  --head-h: 104px;
   --foot-h: 48px;
 }
 
@@ -130,7 +130,30 @@ html[data-grain="off"] .grain { display: none; }
 /* ---------- layout primitives ---------- */
 .site-main { position: relative; z-index: 1; flex: 1 0 auto; display: flex; flex-direction: column; }
 .site-head, .site-foot { position: relative; z-index: 5; }
-.site-head { position: absolute; top: 0; left: 0; right: 0; z-index: 50; pointer-events: none; }
+/* fixed so the menu bar keeps following the page while scrolling */
+.site-head { position: fixed; top: 0; left: 0; right: 0; z-index: 50; pointer-events: none; }
+.site-head::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100vw; pointer-events: none; opacity: 0;
+  background: var(--paper); border-bottom: 1px solid transparent;
+  transition: opacity .3s ease, border-color .3s ease, background-color .5s ease;
+}
+.site-head.is-stuck::before {
+  opacity: .94; border-bottom-color: var(--line-soft);
+  -webkit-backdrop-filter: blur(10px) saturate(.9); backdrop-filter: blur(10px) saturate(.9);
+}
+/* hide on scroll down, reveal on scroll up (toggled by head.js) */
+.site-head {
+  transition: transform .32s cubic-bezier(.2, .7, .2, 1), opacity .24s ease;
+}
+.site-head.is-hidden {
+  transform: translateY(-102%); opacity: 0;
+  pointer-events: none;
+}
+.site-head.is-hidden > * { pointer-events: none; }
+/* anchor jumps and focus scrolling must clear the fixed bar
+   (--head-real-h is measured by head.js) */
+html { scroll-padding-top: calc(var(--head-real-h, var(--head-h)) + 14px); }
 
 .wrap {
   width: 100%; max-width: 1600px; margin: 0 auto;
@@ -158,8 +181,10 @@ html[data-grain="off"] .grain { display: none; }
 
 /* ---------- header ---------- */
 .site-head.wrap {
-  display: flex; align-items: flex-start; gap: 24px;
-  padding-top: max(clamp(22px, 3.2vw, 42px), env(safe-area-inset-top));
+  display: flex; align-items: center; gap: 24px;
+  /* tighter top space: the backdrop used to carry a large empty band above the brand */
+  padding-top: max(clamp(10px, 1.2vw, 16px), env(safe-area-inset-top));
+  padding-bottom: 8px;
 }
 .site-head > * { pointer-events: auto; }
 
@@ -175,7 +200,7 @@ html[data-grain="off"] .grain { display: none; }
 }
 .brand-l3 span:last-child { font-weight: 700; letter-spacing: .08em; }
 
-.site-nav { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 26px); margin-left: auto; margin-top: 20px; }
+.site-nav { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 26px); margin-left: auto; }
 .nav-link {
   position: relative; display: inline-flex; align-items: center; gap: 7px;
   font-size: 12.5px; font-weight: 600; letter-spacing: .18em; color: var(--muted);
@@ -186,7 +211,7 @@ html[data-grain="off"] .grain { display: none; }
 .nav-link.is-active { color: var(--ink); }
 .nav-link.is-active i { opacity: 1; transform: none; }
 
-.site-tools { display: flex; align-items: center; gap: clamp(12px, 1.5vw, 24px); margin-left: clamp(20px, 2.4vw, 44px); margin-top: 16px; flex: none; }
+.site-tools { display: flex; align-items: center; gap: clamp(12px, 1.5vw, 24px); margin-left: clamp(20px, 2.4vw, 44px); flex: none; }
 .tool {
   display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 6px 0;
   font-size: 11.5px; font-weight: 600; letter-spacing: .14em; color: var(--ink);
@@ -679,7 +704,7 @@ html[data-theme="dark"] .modal-panel { box-shadow: 0 40px 40px -30px rgba(0, 0, 
 @media (max-width: 640px) {
   :root { --head-h: 104px; --pad-x: 20px; --foot-h: 44px; }
   body { font-size: 15px; }
-  .site-head.wrap { padding-top: max(16px, env(safe-area-inset-top)); gap: 8px; }
+  .site-head.wrap { padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: 6px; gap: 8px; }
   .brand { width: auto; }
   .brand-l1 { font-size: 22px; }
   .brand-l2 { font-size: 8.5px; letter-spacing: .06em; margin-top: 4px; }

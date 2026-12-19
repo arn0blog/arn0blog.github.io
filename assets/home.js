@@ -112,13 +112,61 @@
     'settings-title': 'SYSTEM SETTINGS', 'settings-sub': 'Terminal preferences', 'set-theme': 'Dark terminal · #11181B',
     'set-motion': 'Reduce array motion, drag-follow and scroll text effects', 'set-boot': 'First-visit identity verification sequence',
     'set-grain': 'Paper grain and vignette texture', 'keys-title': 'KEYBOARD CONTROLS', 'key-col': 'Switch column',
-    'key-file': 'Prev / next file', 'key-read': 'Read', 'key-search': 'Search', 'key-back': 'Back'
+    'key-file': 'Prev / next file', 'key-read': 'Read', 'key-search': 'Search', 'key-back': 'Back',
+    'sr-title': 'Arn0\'s personal homepage — an ANALYSIS OS archive terminal'
   };
   var PLACEHOLDER_EN = { 'search-ph': 'Enter number, title or department…' };
   var META_EN = {
     description: 'Arn0\'s personal homepage: a tinkerer and open-source fan. Draw and read curated blog posts from an archive terminal.',
+    ogDescription: 'Arn0\'s personal homepage: a tinkerer and open-source fan.',
+    twitterDescription: 'Arn0\'s personal homepage: a tinkerer and open-source fan.',
     title: 'Arn0 · ANALYSIS OS'
   };
+  var ARIA_EN = {
+    'aria-brand': 'Arn0 home', 'aria-nav': 'Site navigation', 'aria-blog': 'Blog',
+    'aria-open-search': 'Open archive search', 'aria-open-settings': 'Open system settings',
+    'aria-hero': 'Featured archive array', 'aria-ticks': 'Archive file ticks',
+    'aria-scroll-archive': 'Scroll to the archive index', 'aria-to-top': 'Back to top',
+    'aria-search-input': 'Search the archive', 'aria-search-clear': 'Clear search',
+    'aria-search-chips': 'Filter by department', 'aria-set-theme': 'Toggle dark terminal',
+    'aria-set-motion': 'Reduce motion', 'aria-set-boot': 'Enable the boot sequence',
+    'aria-set-grain': 'Toggle paper grain'
+  };
+  /* The zh strings are captured from the served markup, so switching back is lossless. */
+  var CHROME_ZH = {};
+  var PLACEHOLDER_ZH = {};
+  var ARIA_ZH = {};
+  var LINK_ZH = [];
+  var META_ZH = {};
+  function captureZh() {
+    $$('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (!(k in CHROME_ZH)) CHROME_ZH[k] = el.textContent;
+    });
+    $$('[data-i18n-placeholder]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-placeholder');
+      if (!(k in PLACEHOLDER_ZH)) PLACEHOLDER_ZH[k] = el.getAttribute('placeholder');
+    });
+    $$('[data-i18n-aria]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-aria');
+      if (!(k in ARIA_ZH)) ARIA_ZH[k] = el.getAttribute('aria-label');
+    });
+    $$('a[href]').forEach(function (a) { LINK_ZH.push({ el: a, href: a.getAttribute('href') }); });
+    META_ZH = {
+      title: document.title,
+      description: metaContent('meta[name="description"]'),
+      ogDescription: metaContent('meta[property="og:description"]'),
+      twitterDescription: metaContent('meta[name="twitter:description"]')
+    };
+  }
+  function metaContent(sel) {
+    var el = document.querySelector(sel);
+    return el ? el.getAttribute('content') : null;
+  }
+  function setMetaContent(sel, v) {
+    var el = document.querySelector(sel);
+    if (el && v != null) el.setAttribute('content', v);
+  }
   function currentLang() { return docEl.getAttribute('data-lang') === 'en' ? 'en' : 'zh'; }
   function enUrl(url) {
     var m = /^https?:\/\/blog\.arn0\.org(\/.*)?$/.exec(url || '');
@@ -129,28 +177,43 @@
     if (path.indexOf('/post/') === 0) return url; /* post slugs are handled per-code via EN_SLUG */
     return 'https://blog.arn0.org/en' + path;
   }
-  function applyLang() {
-    var lang = currentLang();
+  /* `next` lets the toggle repaint immediately; without it the DOM attribute wins. */
+  function applyLang(next) {
+    var lang = next === 'en' || next === 'zh' ? next : currentLang();
     var en = lang === 'en';
+    docEl.setAttribute('data-lang', lang);
     docEl.setAttribute('lang', en ? 'en' : 'zh-CN');
     $$('[data-lang-code]').forEach(function (el) {
       el.classList.toggle('is-active', el.getAttribute('data-lang-code') === lang);
     });
-    if (en) {
-      $$('[data-i18n]').forEach(function (el) {
-        var v = CHROME_EN[el.getAttribute('data-i18n')];
-        if (v != null) el.textContent = v;
-      });
-      $$('[data-i18n-placeholder]').forEach(function (el) {
-        var v = PLACEHOLDER_EN[el.getAttribute('data-i18n-placeholder')];
-        if (v != null) el.setAttribute('placeholder', v);
-      });
-      $$('a[href]').forEach(function (a) { a.setAttribute('href', enUrl(a.getAttribute('href'))); });
-      if (META_EN.title) document.title = META_EN.title;
-      var md = document.querySelector('meta[name="description"]');
-      if (md && META_EN.description) md.setAttribute('content', META_EN.description);
-      var ogd = document.querySelector('meta[property="og:description"]');
-      if (ogd && META_EN.description) ogd.setAttribute('content', META_EN.description);
+    $$('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      var v = en ? CHROME_EN[k] : CHROME_ZH[k];
+      if (v != null) el.textContent = v;
+    });
+    $$('[data-i18n-placeholder]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-placeholder');
+      var v = en ? PLACEHOLDER_EN[k] : PLACEHOLDER_ZH[k];
+      if (v != null) el.setAttribute('placeholder', v);
+    });
+    $$('[data-i18n-aria]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-aria');
+      var v = en ? ARIA_EN[k] : ARIA_ZH[k];
+      if (v != null) el.setAttribute('aria-label', v);
+    });
+    /* Every link keeps its original zh href so toggling back is lossless. */
+    LINK_ZH.forEach(function (l) {
+      if (!l.el.isConnected) return;
+      l.el.setAttribute('href', en ? enUrl(l.href) : l.href);
+    });
+    var meta = en ? META_EN : META_ZH;
+    if (meta.title) document.title = meta.title;
+    setMetaContent('meta[name="description"]', meta.description);
+    setMetaContent('meta[property="og:description"]', meta.ogDescription);
+    setMetaContent('meta[name="twitter:description"]', meta.twitterDescription);
+    if (window.__RL_I18N__) {
+      window.__RL_I18N__.heroTickLabel = en ? 'Archive file {n}' : '第 {n} 份档案';
+      window.__RL_I18N__.bootWelcome = en ? 'Access granted: welcome back' : '访问已授权：欢迎回来';
     }
     /* archive content (hero + search share these objects) */
     posts.forEach(function (p) {
@@ -179,20 +242,30 @@
         if (titleEl) titleEl.textContent = e.t;
         if (subEl) subEl.textContent = e.s;
         if (deptEl) deptEl.textContent = col ? col.en : deptEl.textContent;
-        if (metaEl && col) metaEl.textContent = col.en + ' · ' + d.dt.replace(/-/g, '.');
+        if (metaEl && col) setRowMeta(metaEl, col.en, d.dt);
         row.setAttribute('href', enPostUrl(code));
         row.setAttribute('data-title', e.t);
       } else if (d) {
         if (titleEl) titleEl.textContent = d.t;
         if (subEl) subEl.textContent = d.s;
         if (deptEl) deptEl.textContent = col ? col.name : deptEl.textContent;
-        if (metaEl && col) metaEl.textContent = col.name + ' · ' + d.dt.replace(/-/g, '.');
+        if (metaEl && col) setRowMeta(metaEl, col.name, d.dt);
         row.setAttribute('href', d.u);
         row.setAttribute('data-title', d.t);
       }
     });
     buildChips();
     renderResults(searchInput ? searchInput.value : '');
+  }
+  /* Rebuild the "分类 · 日期" meta line without losing its <i> separator. */
+  function setRowMeta(metaEl, label, date) {
+    metaEl.textContent = '';
+    metaEl.appendChild(document.createTextNode(label + ' '));
+    var sep = document.createElement('i');
+    sep.setAttribute('aria-hidden', 'true');
+    sep.textContent = '·';
+    metaEl.appendChild(sep);
+    metaEl.appendChild(document.createTextNode(' ' + date.replace(/-/g, '.')));
   }
   function collections() {
     return window.__ARCHIVE__ ? window.__ARCHIVE__.columns : [];
@@ -502,9 +575,12 @@
       var p = prefs();
       p.lang = currentLang() === 'en' ? 'zh' : 'en';
       savePrefs(p);
-      window.location.reload();
+      /* Live switch: repaint every string in place, no reload. */
+      applyLang(p.lang);
+      document.dispatchEvent(new CustomEvent('rl:langchange', { detail: { lang: p.lang } }));
     });
   });
+  captureZh();
   applyLang();
 
   if (docEl.classList.contains('boot-is-pending')) playBoot();

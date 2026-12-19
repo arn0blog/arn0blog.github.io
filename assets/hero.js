@@ -850,6 +850,15 @@
     ensureLoop();
     if (!rafId && isReduced()) requestAnimationFrame(function () { render(now(), false); });
   });
+  /* home.js repaints the archive objects in place, then announces the switch:
+     re-read the current column/post and roll the HUD text to the new language. */
+  document.addEventListener('rl:langchange', function () {
+    buildTicks();
+    syncSelection(true, 0);
+    state.waveStart = now();
+    ensureLoop();
+    if (!rafId && isReduced()) requestAnimationFrame(function () { render(now(), state.ready); });
+  });
   if ('MutationObserver' in window) {
     new MutationObserver(function () {
       ensureLoop();
