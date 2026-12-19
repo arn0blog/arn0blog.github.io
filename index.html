@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" data-motion="full" data-grain="on">
+<html lang="zh-CN" data-theme="dark" data-motion="full" data-grain="on">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Arn0 · ANALYSIS OS</title>
   <meta name="description" content="Arn0 的个人主页：热爱折腾，喜欢开源，欢迎交换友链。在 RhineLab 风格的档案终端中抽取并阅读精选博客文章。">
-  <meta name="theme-color" content="#eae5e1">
+  <meta name="theme-color" content="#11181b">
   <link rel="canonical" href="https://arn0.org/">
   <link rel="icon" href="/favicon.ico">
   <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
     (function () {
       var d = document.documentElement, e = {};
       try { e = JSON.parse(localStorage.getItem("rl-prefs") || "{}") || {}; } catch (_) { e = {}; }
-      d.setAttribute("data-theme", e.theme === "dark" ? "dark" : "light");
+      d.setAttribute("data-theme", e.theme === "light" ? "light" : "dark");
       var reduce = "motion" in e ? e.motion === "reduce" : !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       d.setAttribute("data-motion", reduce ? "reduce" : "full");
       d.setAttribute("data-grain", e.grain === false ? "off" : "on");

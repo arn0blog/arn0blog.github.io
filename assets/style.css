@@ -63,6 +63,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -75,6 +76,7 @@ body {
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a { color: var(--accent); text-decoration: none; }
@@ -496,7 +498,7 @@ input:focus-visible {
   background: var(--accent);
   flex: none;
 }
-.foot-clock { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.foot-clock { display: none; margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .reinit {
   min-height: 44px;
   font-size: 9px;
@@ -1176,6 +1178,7 @@ html.boot-is-pending .terminal { visibility: hidden; }
     color: var(--muted-2);
     text-transform: uppercase;
   }
+  .foot-clock { display: inline; }
   .hint i { font-style: normal; margin: 0 8px; color: var(--amber); }
   .hint kbd {
     font: inherit;
@@ -1202,6 +1205,24 @@ html.boot-is-pending .terminal { visibility: hidden; }
   .dock-nav { bottom: calc(var(--safe-b) + 12px); }
   .count-current { font-size: 30px; }
   .powered, .hint, .hud-foot { display: none; }
+}
+
+@media (max-width: 360px) {
+  .site-head { gap: 8px; }
+  .brand { width: 126px; }
+  .brand-l1 { font-size: 21px; line-height: 23px; letter-spacing: 1px; }
+  .brand-l2 { font-size: 9px; line-height: 11px; letter-spacing: 0.2px; }
+  .brand-l3 { font-size: 16px; line-height: 19px; }
+  .brand-l3 b { letter-spacing: 1.2px; }
+  .system-nav { gap: 2px; }
+  .sys-link, .sys-btn { padding: 0 5px; gap: 5px; font-size: 9.5px; }
+  .sys-btn svg { width: 18px; height: 18px; }
+  .dock { gap: 8px; }
+  .col-caption { min-width: 84px; }
+  .col-name { font-size: 12.5px; }
+  .count-current { font-size: 34px; }
+  .boot-top, .boot-foot { flex-wrap: wrap; gap: 10px; }
+  .boot-brand { width: 126px; }
 }
 
 /* ---------- reduced motion ---------- */
